@@ -7,8 +7,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f7eaff">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:ui-rounded,"Hiragino Maru Gothic ProN","M PLUS Rounded 1c",system-ui,sans-serif;color:#475569;background:linear-gradient(145deg,#e0f7ff,#f7eaff 50%,#ffe7f1);min-height:100vh}
@@ -165,7 +166,7 @@ select,input[type=text]{width:100%;padding:12px;border-radius:12px;border:1px so
 <script src="emoji-pack.js"></script>
 <script>
 "use strict";
-/* ===== えいごランド v2.10.2 =====
+/* ===== えいごランド v2.10.3 =====
    きょうのえいご（6ステップ）：①あたらしいことば（聞いてまねする）②きいてあそぼう（英語→絵）
    ③ミニゲーム ④おさらい（絵→英語音声・英語→絵）⑤いってみよう（絵→自分で言う）⑥ごほうび
    単語データは words.js（CATS / WORDS / STAGES / PRAISE / COMBO_PRAISE / ALL_KEYS / fileOf） */
@@ -614,7 +615,7 @@ async function resetStickerPage(){
 }
 
 /* シール帳バックアップ: images are PNG blobs in IndexedDB, other sticker settings in localStorage. */
-const APP_VERSION='2.10.2', ST_BACKUP_FORMAT='eigo-land-stickers', ST_BACKUP_SCHEMA=1;
+const APP_VERSION='2.10.3', ST_BACKUP_FORMAT='eigo-land-stickers', ST_BACKUP_SCHEMA=1;
 const ST_MAX_BACKUP=25*1024*1024,ST_MAX_IMAGE=2*1024*1024;
 function stBackupIds(){return new Set([...allStickers().map(s=>s.id),...Array.from({length:3000},(_,i)=>'day'+(i+1))])}
 function stReadBlob(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(blob)})}

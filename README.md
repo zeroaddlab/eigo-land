@@ -1,6 +1,6 @@
 # えいごランド
 
-幼児向けの英単語学習アプリです（v2.10.2）。ブラウザーだけで動き、ホーム画面に追加するとアプリのように使えます。
+幼児向けの英単語学習アプリです（v2.10.3）。ブラウザーだけで動き、ホーム画面に追加するとアプリのように使えます。
 
 - 公開先：`https://<Organization名>.github.io/<リポジトリ名>/`
 - 学習記録やシール帳は、**使っている端末のブラウザー内だけ**に保存します。サーバーへは送信しません。
@@ -21,7 +21,7 @@
 | `words.js` | 英単語データ | |
 | `emoji-pack.js` | 絵文字画像（Fluent Emoji） | |
 | `manifest.webmanifest` | ホーム画面に追加するための設定 | |
-| `icon-192.png` / `icon-512.png` / `icon-maskable-512.png` | アイコン | |
+| `icons/` | アイコン（`favicon-32.png`、`icon-192.png`、`icon-512.png`、`icon-maskable-512.png`、`apple-touch-icon.png`） | フォルダーごと置く |
 | `audio/` | 英単語の音声 | ファイル名は `words.js` の `fileOf` の規則に合わせる |
 | `README.md` / `CHANGELOG.md` | 説明と変更履歴 | アプリの動作には不要 |
 
