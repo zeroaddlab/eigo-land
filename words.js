@@ -1,0 +1,31 @@
+/* えいごランド：単語・音声データ（アプリ本体と sw.js で共通利用）
+   stage：設定で開放するステップ（1〜3） */
+const STAGES = [
+  { n: 1, name: 'ステップ1', desc: 'どうぶつ・いろ・たべもの・かず・あいさつ・かたち' },
+  { n: 2, name: 'ステップ2', desc: '＋ からだ・のりもの' },
+  { n: 3, name: 'ステップ3', desc: '＋ うごき・てんき・かぞく・みのまわり' }
+];
+const CATS = [
+  { id: 'animals', stage: 1, name: 'どうぶつ', icon: '🐱', color: '#fce7f3', words: [['cat','ねこ','🐱'],['dog','いぬ','🐶'],['rabbit','うさぎ','🐰'],['bird','とり','🐦'],['bear','くま','🐻'],['fish','さかな','🐟'],['elephant','ぞう','🐘'],['lion','ライオン','🦁']] },
+  { id: 'colors', stage: 1, name: 'いろ', icon: '🌈', color: '#ede9fe', words: [['red','あか','🔴'],['blue','あお','🔵'],['pink','ピンク','🩷'],['purple','むらさき','🟣'],['yellow','きいろ','🟡'],['green','みどり','🟢'],['orange','オレンジ','🟠'],['white','しろ','⚪']] },
+  { id: 'food', stage: 1, name: 'たべもの', icon: '🍎', color: '#ffedd5', words: [['apple','りんご','🍎'],['banana','バナナ','🍌'],['milk','ぎゅうにゅう','🥛'],['bread','パン','🍞'],['egg','たまご','🥚'],['cake','ケーキ','🍰'],['strawberry','いちご','🍓'],['grape','ぶどう','🍇']] },
+  { id: 'numbers', stage: 1, name: 'かず', icon: '🔢', color: '#dbeafe', words: [['one','1','1️⃣'],['two','2','2️⃣'],['three','3','3️⃣'],['four','4','4️⃣'],['five','5','5️⃣'],['six','6','6️⃣'],['seven','7','7️⃣'],['eight','8','8️⃣'],['nine','9','9️⃣'],['ten','10','🔟']] },
+  { id: 'greetings', stage: 1, name: 'あいさつ', icon: '👋', color: '#dcfce7', words: [['hello','こんにちは','👋'],['goodbye','さようなら','🙋'],['thank you','ありがとう','💝'],['good morning','おはよう','🌅'],['good night','おやすみ','🌙']] },
+  { id: 'shapes', stage: 1, name: 'かたち', icon: '🔷', color: '#f3e8ff', words: [['circle','まる','⭕'],['star','ほし','⭐'],['heart','ハート','💗'],['square','しかく','🟦'],['triangle','さんかく','🔺']] },
+  { id: 'body', stage: 2, name: 'からだ', icon: '✋', color: '#fef3c7', words: [['hand','て','✋'],['foot','あし（あしくび から した）','🦶'],['leg','あし','🦵'],['arm','うで','💪'],['eye','め','👁️'],['ear','みみ','👂'],['nose','はな','👃'],['mouth','くち','👄'],['teeth','は','🦷']] },
+  { id: 'vehicles', stage: 2, name: 'のりもの', icon: '🚗', color: '#e0f2fe', words: [['car','くるま','🚗'],['bus','バス','🚌'],['train','でんしゃ','🚃'],['airplane','ひこうき','✈️'],['ship','ふね','🚢'],['bicycle','じてんしゃ','🚲'],['taxi','タクシー','🚕'],['rocket','ロケット','🚀']] },
+  { id: 'actions', stage: 3, name: 'うごき', icon: '🤸', color: '#fae8ff', words: [['jump','ジャンプ','🤸'],['run','はしる','🏃'],['walk','あるく','🚶'],['sleep','ねる','😴'],['eat','たべる','🍽️'],['drink','のむ','🥤'],['dance','おどる','💃'],['swim','およぐ','🏊']] },
+  { id: 'weather', stage: 3, name: 'てんき', icon: '☀️', color: '#fef9c3', words: [['sunny','はれ','☀️'],['rainy','あめ','🌧️'],['cloudy','くもり','☁️'],['snowy','ゆき','❄️'],['windy','かぜが つよい','🌬️']] },
+  { id: 'family', stage: 3, name: 'かぞく', icon: '👨‍👩‍👧', color: '#ffe4e6', words: [['mother','おかあさん','👩'],['father','おとうさん','👨'],['baby','あかちゃん','👶'],['sister','おねえさん・いもうと','👧'],['brother','おにいさん・おとうと','👦'],['grandma','おばあちゃん','👵'],['grandpa','おじいちゃん','👴']] },
+  { id: 'things', stage: 3, name: 'みのまわり', icon: '🎒', color: '#dcfce7', words: [['book','ほん','📖'],['ball','ボール','⚽'],['bag','かばん','🎒'],['cup','コップ','☕'],['chair','いす','🪑'],['bed','ベッド','🛏️'],['door','ドア','🚪'],['clock','とけい','⏰']] }
+];
+const WORDS = CATS.flatMap(c => c.words.map(([en, jp, emoji]) => ({ en, jp, emoji, cat: c.id, stage: c.stage })));
+const PRAISE = [
+  { en: 'great job', jp: 'すごい！' }, { en: 'good job', jp: 'よくできたね！' }, { en: 'awesome', jp: 'さいこう！' },
+  { en: 'perfect', jp: 'かんぺき！' }, { en: 'well done', jp: 'じょうず！' }, { en: 'excellent', jp: 'すばらしい！' },
+  { en: 'you did it', jp: 'できたね！' }, { en: 'nice', jp: 'いいね！' }, { en: 'amazing', jp: 'びっくり！' }, { en: 'super', jp: 'スーパー！' }
+];
+const COMBO_PRAISE = { en: 'you are a star', jp: 'きみは スター！' };
+const EXTRA = [...PRAISE.map(p => p.en), COMBO_PRAISE.en];
+const ALL_KEYS = [...WORDS.map(w => w.en), ...EXTRA];
+const fileOf = k => k.replace(/ /g, '_') + '.mp3';

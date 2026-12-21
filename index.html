@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>えいごランド</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f7eaff">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:ui-rounded,"Hiragino Maru Gothic ProN","M PLUS Rounded 1c",system-ui,sans-serif;color:#475569;background:linear-gradient(145deg,#e0f7ff,#f7eaff 50%,#ffe7f1);min-height:100vh}
+button{font-family:inherit;color:inherit;border:none;cursor:pointer}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.35}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 96px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:8px}
+.logo{background:none;font-weight:900;color:#7e22ce;font-size:18px;text-align:left}
+.round{background:rgba(255,255,255,.85);border-radius:999px;padding:10px 14px;font-size:18px}
+.back{background:rgba(255,255,255,.75);border-radius:999px;padding:8px 16px;font-weight:700;margin-bottom:14px}
+.lhead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 0 4px;color:#7e22ce}
+.lhead .back{margin:0}
+.panel{background:rgba(255,255,255,.82);border-radius:28px;padding:22px;text-align:center;margin-bottom:14px}
+h1{color:#7e22ce;font-size:26px;margin:8px 0}
+h2{color:#7e22ce;font-size:22px;margin:0 0 12px}
+h3{color:#7e22ce;font-size:17px;margin:20px 0 6px}
+.big{font-size:64px}
+.hello .greet{font-size:18px;font-weight:700;margin-top:4px}
+.mini{margin-top:8px;font-size:13px;font-weight:700}
+.today{background:linear-gradient(135deg,#fbcfe8,#e9d5ff 60%,#bae6fd);border-radius:30px;padding:22px;text-align:center;margin-bottom:16px;box-shadow:0 8px 20px rgba(192,132,252,.3)}
+.today.done{background:linear-gradient(135deg,#fef3c7,#fbcfe8)}
+.ttl{font-size:24px;font-weight:900;color:#7e22ce}
+.temo{font-size:54px;letter-spacing:6px;margin:10px 0}
+.tsub{font-size:17px;font-weight:700;margin-bottom:12px}
+.stars{display:block;font-size:22px;margin:10px 0 2px;letter-spacing:2px}
+.lhead .stars{font-size:16px;margin:0}
+.stars .off{color:#cbd5e1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{text-align:left;border-radius:24px;padding:16px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.card b{display:block;font-size:18px;margin-top:4px}
+.card small{font-size:12px}
+.ci{font-size:36px;display:block}
+.gcard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.85);border-radius:22px;padding:14px 16px;margin-bottom:10px;border:2px solid #fff}
+.gcard .ci{font-size:40px}.gcard b{display:block;font-size:18px}.gcard small{font-size:12px}
+.wide{display:block;width:100%;margin-top:10px}
+.pill{display:inline-block;padding:14px 22px;border-radius:999px;font-weight:900;font-size:18px}
+.pink{background:#f472b6;color:#fff}
+.purple{background:#c084fc;color:#fff}
+.lilac{background:#f3e8ff;color:#7e22ce}
+.row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.steptitle{display:flex;justify-content:space-between;align-items:center;font-weight:900;color:#7e22ce;font-size:18px;margin:8px 0 10px}
+.steptitle small{font-size:14px}
+.word{font-size:40px;font-weight:900;color:#7e22ce}
+.jp{font-size:18px;margin-top:4px}
+.pic{font-size:104px;line-height:1.2;margin:8px 0}
+.pic.sm{font-size:84px}
+.q{font-size:20px;font-weight:900;margin-bottom:6px}
+.listen{margin-top:12px;font-weight:700;color:#a855f7}
+.mimic{margin-top:14px;background:#fdf2f8;border-radius:18px;padding:12px;font-weight:700;font-size:16px}
+.mimic b{display:block;font-size:26px;color:#db2777;margin-top:4px}
+.mic{display:inline-block;font-size:30px;animation:pulse 1.2s ease-in-out infinite}
+.mic.big2{font-size:54px;display:block;margin:6px 0}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.row{display:flex;gap:12px}
+.row button{flex:1;padding:16px;border-radius:18px;font-weight:700;font-size:16px}
+.bar{height:12px;background:#fff;border-radius:99px;overflow:hidden;margin:8px 0 14px}
+.bar div{height:100%;background:#f472b6;border-radius:99px}
+.opt{background:rgba(255,255,255,.9);border-radius:24px;padding:16px;border:4px solid transparent;font-weight:700;font-size:16px}
+.opt span{display:block;font-size:58px}
+.opt:disabled{opacity:1}
+.ok{border-color:#4ade80!important;background:#f0fdf4!important}
+.ng{border-color:#f472b6!important}
+.bopts{display:flex;flex-direction:column;gap:10px}
+.brow{display:flex;gap:10px;background:rgba(255,255,255,.9);border-radius:20px;padding:8px;border:4px solid transparent}
+.bplay{flex:1;background:#ede9fe;color:#6d28d9;border-radius:16px;padding:14px;font-weight:900;font-size:19px;text-align:left}
+.bsel{background:#f472b6;color:#fff;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px}
+.house{margin:6px auto 14px;width:170px;height:150px;border-radius:30px;background:rgba(255,255,255,.7);border:4px dashed #c084fc;display:flex;align-items:center;justify-content:center;font-size:90px;position:relative}
+.house.got{border-color:#4ade80;background:#f0fdf4}
+.house .in{position:absolute;right:-6px;bottom:-6px;font-size:56px}
+.drow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.drag{font-size:62px;width:96px;height:96px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:24px;box-shadow:0 4px 10px rgba(0,0,0,.08);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}
+.drag.dragging{z-index:20;box-shadow:0 12px 24px rgba(0,0,0,.18);transition:none}
+.drag.gone{visibility:hidden}
+.shake{animation:shake .4s ease 2}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.bush{background:#dcfce7;border-radius:26px;padding:12px;border:4px solid transparent;font-size:70px;min-height:120px}
+.bush:disabled{opacity:1}
+.fbk .praise{font-size:24px;font-weight:900;color:#db2777}
+.pjp{font-size:17px;font-weight:700;margin:6px 0}
+.ans{font-size:18px;margin-top:8px}
+.link{background:none;color:#7e22ce;font-weight:700;font-size:15px;margin-top:4px}
+.combo{display:inline-block;background:linear-gradient(90deg,#fbbf24,#f472b6);color:#fff;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:900;margin-top:6px}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.b0{background:#f1f5f9}.b1{background:#dcfce7;color:#15803d}.b2{background:#fef3c7;color:#b45309}
+.cnt{font-weight:700;color:#a855f7}
+.sticker{background:rgba(255,255,255,.75);border-radius:22px;padding:10px;text-align:center;min-height:120px;display:flex;flex-direction:column;justify-content:center;font-size:12px;font-weight:700}
+.sticker span{font-size:42px}
+.sticker.off span{filter:grayscale(1);opacity:.3}
+.fluent-emoji{display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.12em;pointer-events:none}
+.temo .fluent-emoji{margin:0 .04em}.sticker .fluent-emoji{width:1.25em;height:1.25em}
+.stimg{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 4px}
+.big .fluent-emoji{display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.12em;pointer-events:none}
+.temo .fluent-emoji{margin:0 .04em}.sticker .fluent-emoji{width:1.25em;height:1.25em}
+.stimg{width:120px;height:120px}
+.box{background:rgba(255,255,255,.85);border-radius:24px;padding:20px}
+.sub{background:#faf5ff;border-radius:18px;padding:14px;margin-bottom:14px}
+.sh{color:#7e22ce}
+.lab{font-weight:700;margin:14px 0 0}
+.note{font-size:12px;line-height:1.6;margin:6px 0}
+.status{background:#fefce8;border-radius:12px;padding:12px;margin:12px 0;font-size:14px;word-break:break-all}
+select,input[type=text]{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;font-size:16px;background:#fff;font-family:inherit;margin-top:6px}
+.btn{display:block;width:100%;text-align:center;background:#a855f7;color:#fff;border-radius:999px;padding:13px;font-weight:700;margin-top:12px}
+.seg{display:flex;gap:8px;margin-top:10px}
+.seg button{flex:1;padding:10px;border-radius:12px;background:#fff;border:2px solid #e9d5ff;font-weight:700}
+.seg .on,.stage.on{background:#a855f7;color:#fff;border-color:#a855f7}
+.stage{display:block;width:100%;text-align:left;background:#fff;border:2px solid #e9d5ff;border-radius:16px;padding:12px 14px;margin-top:8px}
+.stage b{display:block;font-size:16px}.stage small{font-size:12px}
+.chk{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-top:10px}
+.chk input{width:22px;height:22px}
+.danger{background:none;color:#dc2626;font-weight:700;margin-top:22px}
+.newbox{width:100%;background:#fff7ed;border:3px dashed #fb923c;border-radius:22px;padding:14px;margin-bottom:14px;font-size:14px}
+.newbox b{display:block;font-size:18px;color:#ea580c;margin-bottom:2px}
+.editcard{background:#fff;border-radius:18px;padding:10px;text-align:center;font-size:12px;font-weight:700;border:2px dashed #e9d5ff}
+.editcard .eprev{height:68px;display:flex;align-items:center;justify-content:center;font-size:44px}
+.editcard .eprev .fluent-emoji{display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.12em;pointer-events:none}
+.temo .fluent-emoji{margin:0 .04em}.sticker .fluent-emoji{width:1.25em;height:1.25em}
+.stimg{width:66px;height:66px;margin:0}
+.editcard input[type=text]{font-size:12px;padding:7px}
+.editcard label,.editcard button{display:block;width:100%;border-radius:10px;padding:7px;margin-top:6px;font-size:12px;font-weight:700;background:#f3e8ff;color:#7e22ce;cursor:pointer}
+.editcard button{background:#fee2e2;color:#b91c1c}
+.editcard small{display:block;color:#94a3b8;font-weight:400;margin-top:4px}
+.stat{background:rgba(255,255,255,.7);border-radius:16px;padding:12px 16px;margin-top:8px;font-weight:700;font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(88,28,135,.4);display:flex;align-items:center;justify-content:center;padding:24px;z-index:40}
+.modal .panel{max-width:340px;width:100%}
+.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+.fx i{position:absolute;font-style:normal;will-change:transform,opacity}
+@keyframes fall{0%{transform:translateY(-10vh) rotate(0)}100%{transform:translateY(110vh) rotate(540deg)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-110vh) scale(1.3);opacity:0}}
+@keyframes burst{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.4);opacity:0}}
+@keyframes hop{0%,100%{transform:translateY(0)}30%{transform:translateY(-30px) rotate(-8deg)}60%{transform:translateY(0) rotate(6deg)}80%{transform:translateY(-12px)}}
+@keyframes spin{0%{transform:scale(.2) rotate(-180deg);opacity:0}60%{transform:scale(1.2) rotate(10deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.hop{display:inline-block;animation:hop .9s ease}
+.spin{display:inline-block;animation:spin .7s ease}
+.wiggle{display:inline-block;animation:wiggle .5s ease 2}
+.emoji-panel{max-width:520px!important;max-height:85vh;overflow:auto}.emoji-tabs{display:flex;flex-wrap:wrap;gap:6px}.emoji-tabs button{padding:8px;border-radius:12px;background:#f3e8ff}.emoji-tabs button.on{background:#a855f7;color:white}.emoji-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}.emoji-grid button{background:#faf5ff;border-radius:12px;min-height:60px;font-size:35px}.emoji-grid .fluent-emoji{width:40px;height:40px}
+.word-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.word-card{display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:18px;background:#f5edff;padding:12px;min-height:150px}body.audio-playing button[data-a="say"],body.audio-playing button[data-a="bplay"]{box-shadow:0 0 0 4px #facc15;background:#fef08a!important}
+
+/* Android: center sticker art in the actual sticker book, including uploaded images. */
+.sticker > span:first-child {display:flex;align-items:center;justify-content:center;width:100%;min-width:0;margin:0 auto 5px;line-height:1.15}
+.sticker > span:first-child > .stimg {display:block;width:min(66px,100%);height:66px;max-width:100%;object-fit:contain;margin:0 auto;flex:0 0 auto}
+.sticker > span:first-child > .fluent-emoji {display:block;margin:0 auto;flex:0 0 auto}
+.sticker.special-sticker > .special-art {display:flex;align-items:center;justify-content:center;width:100%}
+.sticker.special-sticker > .special-art > .stimg {margin:0 auto}
+/* v2.10.2: シール獲得のポップアップで、アップロード画像を中央に表示する（編集画面用の .stimg{margin:0} を打ち消す） */
+.modal .big .stimg {margin:0 auto}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="words.js"></script>
+<script src="emoji-pack.js"></script>
+<script>
+"use strict";
+/* ===== えいごランド v2.10.2 =====
+   きょうのえいご（6ステップ）：①あたらしいことば（聞いてまねする）②きいてあそぼう（英語→絵）
+   ③ミニゲーム ④おさらい（絵→英語音声・英語→絵）⑤いってみよう（絵→自分で言う）⑥ごほうび
+   単語データは words.js（CATS / WORDS / STAGES / PRAISE / COMBO_PRAISE / ALL_KEYS / fileOf） */
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pad=n=>String(n).padStart(2,'0');
+const ymd=x=>`${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())}`;
+const today=()=>ymd(new Date());
+const addDays=(d,n)=>{const x=new Date(d+'T00:00:00');x.setDate(x.getDate()+n);return ymd(x)};
+const dayNo=()=>Math.round(new Date(today()+'T00:00:00').getTime()/864e5);
+const cap=s=>s.replace(/^./,c=>c.toUpperCase());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WMAP={};WORDS.forEach(w=>WMAP[w.en]=w);
+const CATMAP={};CATS.forEach(c=>CATMAP[c.id]=c);
+
+const STEPS=[null,
+ {icon:'🌱',name:'あたらしい ことば'},
+ {icon:'👂',name:'きいて あそぼう'},
+ {icon:'🎮',name:'ミニゲーム'},
+ {icon:'🔁',name:'おさらい'},
+ {icon:'🗣️',name:'いってみよう'},
+ {icon:'🎁',name:'ごほうび'}];
+const GAMES=[
+ {t:'A',icon:'👂',name:'きいて タッチ',sub:'えいごを きいて えを えらぼう',min:2},
+ {t:'B',icon:'🔊',name:'えいごを さがそう',sub:'えを みて えいごの おとを えらぼう',min:2},
+ {t:'house',icon:'🏠',name:'おうちに かえそう',sub:'よばれた こを ゆびで はこぼう',min:2},
+ {t:'C',icon:'🗣️',name:'いってみよう',sub:'えを みて えいごで いおう',min:1}];
+const FX=[
+ {type:'fall',items:['🎉','🎊','✨','⭐','💖']},
+ {type:'rise',items:['🎈','🎈','💜','🩷','🩵']},
+ {type:'burst',items:['⭐','🌟','✨','💫']},
+ {type:'fall',items:['🌸','🌷','🌼','💮']},
+ {type:'rise',items:['🫧','🫧','💗','🫧']},
+ {type:'burst',items:['💖','💗','💕','💞']},
+ {type:'fall',items:['🍭','🍬','🧁','🍓']},
+ {type:'burst',items:['🐱','🐾','🐾','✨']}];
+const CHARS=['🐱','😺','😸','😻','🐰','🦄','🐻','🐶'];
+const ANIMS=['hop','spin','wiggle'];
+const SUFFIXES=['ちゃん','くん','さん',''];
+const DAILY_ICONS=['🌸','🍓','🎀','🌈','🦄','🍭','⭐','🐰','🧁','🌷','🐱','💖','🍰','🦋','🌙','🍒','🐣','🌻','🎈','🍩','🐶','🌟','🧸','🍦','🐬','👑','🍑','🐼','🌺','💎'];
+
+/* ---- 保存データ（v2.10.0〜）----
+   GitHub Pages の Organization 配下では、同じオリジンの別アプリと localStorage を共有する。
+   そのため、このアプリのキーはすべて "eigoland:" で始める。localStorage へのアクセスは LS だけで行う。
+   一括削除（clear）は使わず、削除はこのアプリのキーを1つずつ指定する。 */
+const NS='eigoland:';
+const SK={progress:NS+'progress',settings:NS+'settings',stickerNames:NS+'sticker-names',stickerOrder:NS+'sticker-order',
+ stickerEmojis:NS+'sticker-emojis',voice:NS+'voice',jp:NS+'jp',audioCheck:NS+'audio-check',session:NS+'active-lesson'};
+/* v2.9.0 までのキー → 新しいキー（このアプリが使っていたキーだけ） */
+const LEGACY_KEYS={'eigo-land-progress':SK.progress,'eigo-land-settings':SK.settings,'eigo-land-sticker-custom':SK.stickerNames,
+ 'eigo-land-sticker-order':SK.stickerOrder,'eigo-land-sticker-emojis':SK.stickerEmojis,'eigo-land-voice':SK.voice,
+ 'eigo-land-jp':SK.jp,'eigo-land-audio-check':SK.audioCheck,'eigo-land-active-v27':SK.session};
+const MIGRATED_FLAG=NS+'migrated-v1';
+let saveWarned=false;
+const isQuotaError=e=>!!e&&(e.name==='QuotaExceededError'||e.name==='NS_ERROR_DOM_QUOTA_REACHED'||e.code===22||e.code===1014);
+function warnSaveFailed(e){
+ const msg='データを保存できませんでした。'+(isQuotaError(e)?'端末の保存容量が不足している可能性があります。':'')+
+  '\n対処：おうちの方が「せってい → バックアップ → まとめて エクスポート」で記録を保存し、ブラウザの空き容量や保存設定を確認してください。';
+ if(typeof S!=='undefined'&&S)S.status=msg.replace('\n',' ');
+ if(!saveWarned){saveWarned=true;try{alert(msg)}catch(_){}}
+}
+const LS={
+ get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+ /* 失敗時に例外を投げる（呼び出し側で元に戻す処理がある場合に使う） */
+ setStrict(k,v){localStorage.setItem(k,v);dropLegacy(k)},
+ set(k,v){try{localStorage.setItem(k,v);dropLegacy(k);return true}catch(e){warnSaveFailed(e);return false}},
+ remove(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+/* 引き継ぎに失敗して旧キーから読んでいた場合、新キーに保存できた時点で旧キーを片付ける（v2.10.1） */
+const legacyFallback={};
+function dropLegacy(k){if(legacyFallback[k]){try{localStorage.removeItem(legacyFallback[k])}catch(_){}delete legacyFallback[k]}}
+/* 旧キー → 新キーの引き継ぎ。初回起動時に1回だけ実行する。
+   ・新キーにデータがあれば上書きしない（その旧キーは消さずに残す＝データを失わない）。
+   ・コピーできた旧キーだけを削除する。
+   ・旧キーを外してから書き込むため、一時的に容量を2倍使うことがない。
+   ・書き込みに失敗したら旧キーを元に戻し、次回起動時に再試行する。 */
+(function migrateLegacyKeys(){
+ if(LS.get(MIGRATED_FLAG)==='1')return;
+ let done=true;
+ for(const [oldK,newK] of Object.entries(LEGACY_KEYS)){
+  const v=LS.get(oldK);if(v===null)continue;
+  if(LS.get(newK)!==null)continue;
+  LS.remove(oldK);
+  try{localStorage.setItem(newK,v)}catch(e){try{localStorage.setItem(oldK,v)}catch(_){}legacyFallback[newK]=oldK;done=false}
+ }
+ if(done)LS.set(MIGRATED_FLAG,'1');
+})();
+/* 引き継ぎに失敗したキーは旧キーから読む（データが消えたように見えないようにする） */
+const lsRead=k=>{const v=LS.get(k);return v===null&&legacyFallback[k]?LS.get(legacyFallback[k]):v};
+const KEY=SK.progress,CFG_KEY=SK.settings,STKEY=SK.stickerNames;
+const INIT={w:{},lessons:0,games:0,days:[],stickers:[],quizTotal:0,quizCorrect:0,today:null};
+const CFG_INIT={name:'',suffix:'ちゃん',stage:1,newStage:false,newCount:1};
+const clone=o=>JSON.parse(JSON.stringify(o));
+function load(k,init){try{return Object.assign(clone(init),JSON.parse(lsRead(k)||'{}'))}catch(e){return clone(init)}}
+
+const nIntro=p=>Object.keys(p.w||{}).length;
+const nKnown=p=>Object.values(p.w||{}).filter(s=>s.known).length;
+const STICKERS=[
+ ...DAILY_ICONS.map((ic,i)=>({id:'day'+(i+1),daily:true,icon:ic,name:`${i+1}かいめの ぼうけん`,ok:p=>(p.lessons||0)>=i+1})),
+ {id:'first',icon:'🐾',name:'はじめの いっぽ',ok:p=>nIntro(p)>=1},
+ {id:'five',icon:'🐱',name:'5この ことば',ok:p=>nIntro(p)>=5},
+ {id:'ten',icon:'🌸',name:'10この ことば',ok:p=>nIntro(p)>=10},
+ {id:'twenty',icon:'🦄',name:'20この ことば',ok:p=>nIntro(p)>=20},
+ {id:'forty',icon:'🧸',name:'40この ことば',ok:p=>nIntro(p)>=40},
+ {id:'sixty',icon:'🪐',name:'60この ことば',ok:p=>nIntro(p)>=60},
+ {id:'eighty',icon:'🏰',name:'80この ことば',ok:p=>nIntro(p)>=80},
+ {id:'known10',icon:'🌟',name:'10こ おぼえた',ok:p=>nKnown(p)>=10},
+ {id:'known30',icon:'🎖️',name:'30こ おぼえた',ok:p=>nKnown(p)>=30},
+ {id:'known60',icon:'🏵️',name:'60こ おぼえた',ok:p=>nKnown(p)>=60},
+ {id:'quiz10',icon:'🏅',name:'もんだい 10もん',ok:p=>p.quizTotal>=10},
+ {id:'quiz30',icon:'🎀',name:'もんだい 30もん',ok:p=>p.quizTotal>=30},
+ {id:'quiz100',icon:'🏆',name:'もんだい 100もん',ok:p=>p.quizTotal>=100},
+ {id:'game5',icon:'🎮',name:'ゲーム 5かい',ok:p=>(p.games||0)>=5},
+ {id:'game20',icon:'🕹️',name:'ゲーム 20かい',ok:p=>(p.games||0)>=20},
+ {id:'days3',icon:'🌈',name:'3にち あそんだ',ok:p=>p.days.length>=3},
+ {id:'days7',icon:'👑',name:'7にち あそんだ',ok:p=>p.days.length>=7},
+ {id:'days30',icon:'💎',name:'30にち あそんだ',ok:p=>p.days.length>=30},
+ ...CATS.map(c=>({id:'complete-'+c.id,icon:c.icon,name:c.name+' マスター',ok:p=>c.words.every(w=>p.w&&p.w[w[0]]&&p.w[w[0]].known)}))
+];
+
+const S={p:load(KEY,INIT),cfg:load(CFG_KEY,CFG_INIT),screen:'home',cat:CATS[0],idx:0,L:null,G:null,cur:null,it:null,streak:0,lastPr:'',award:null,
+ voiceURI:lsRead(SK.voice)||'auto',shared:null,status:'',jp:lsRead(SK.jp)!=='0',stNames:{},stImages:{}};
+try{const c=JSON.parse(lsRead(SK.audioCheck)||'null');if(c&&c.total===ALL_KEYS.length){S.shared=c.count;S.audioCheckedAt=c.date}}catch(e){}
+if(!S.p.w||typeof S.p.w!=='object')S.p.w={};
+if(!Array.isArray(S.p.days))S.p.days=[];
+if(!Array.isArray(S.p.stickers))S.p.stickers=[];
+try{S.stNames=JSON.parse(lsRead(STKEY)||'{}')||{}}catch(e){S.stNames={}}
+
+function saveQuiet(){LS.set(KEY,JSON.stringify(S.p))}
+function saveCfg(){LS.set(CFG_KEY,JSON.stringify(S.cfg));document.title=appName()}
+function markDay(){const d=today();if(!S.p.days.includes(d))S.p.days.push(d)}
+const appName=()=>(S.cfg.name?S.cfg.name+'の ':'')+'えいごランド';
+const call=()=>S.cfg.name?esc(S.cfg.name+S.cfg.suffix)+'、':'';
+
+/* ---- 単語の習熟度 ----
+   まだ（未紹介）→ れんしゅうちゅう（紹介済み）→ おぼえた（3回連続正解・2日以上で正解）
+   まちがえると「れんしゅうちゅう」に戻り、すぐに復習対象になる */
+const cats=()=>CATS.filter(c=>c.stage<=S.cfg.stage);
+const enabledWords=()=>WORDS.filter(w=>w.stage<=S.cfg.stage);
+const introPool=()=>enabledWords().filter(w=>S.p.w[w.en]).map(w=>w.en);
+function introduce(en){if(!S.p.w[en]){S.p.w[en]={intro:today(),right:0,wrong:0,streak:0,okDays:0,lastOk:'',due:addDays(today(),1),known:false};markDay();saveQuiet()}}
+function record(en,ok){
+  introduce(en);const s=S.p.w[en],d=today();
+  S.p.quizTotal++;
+  if(ok){S.p.quizCorrect++;s.right++;s.streak++;if(s.lastOk!==d){s.okDays++;s.lastOk=d}
+    s.due=addDays(d,[1,1,2,4,7][Math.min(s.streak,5)-1]);if(s.streak>=3&&s.okDays>=3)s.known=true}
+  else{s.wrong++;s.streak=0;s.known=false;s.due=d}
+  markDay();saveQuiet();
+}
+const prio=en=>{const s=S.p.w[en]||{};return (s.due<=today()?0:10)+(s.streak||0)*2-(s.wrong||0)+(s.known?5:0)};
+const optN=en=>{const st=(S.p.w[en]||{}).streak||0;return st===0?2:st<3?3:4};
+function opts(en,n,pool){
+  const out=[WMAP[en]];
+  const add=list=>{for(const e of shuffle(list)){if(out.length>=n)break;const x=WMAP[e];if(x&&!out.some(o=>o.en===x.en||o.emoji===x.emoji))out.push(x)}};
+  add(pool);add(introPool());return shuffle(out);
+}
+function dueReview(exclude,max){
+  return introPool().filter(e=>!exclude.includes(e)&&S.p.w[e].due<=today())
+    .sort((a,b)=>S.p.w[a].due<S.p.w[b].due?-1:S.p.w[a].due>S.p.w[b].due?1:prio(a)-prio(b)).slice(0,max);
+}
+
+/* ---- きょうの予定（1日1セット） ---- */
+function planNew(){
+  const n=S.cfg.newCount||1,rest=enabledWords().filter(w=>!S.p.w[w.en]);
+ const practicing=introPool().filter(e=>!S.p.w[e].known).length;if(practicing>=3){const last=Object.values(S.p.w).map(w=>w.intro).filter(Boolean).sort().pop();if(last&&addDays(last,3)>today())return[];}
+  if(!rest.length)return[];
+  const cat=rest[0].cat;return rest.filter(w=>w.cat===cat).slice(0,n).map(w=>w.en);
+}
+function ensureToday(){
+  const d=today();let t=S.p.today;
+  if(!t||t.date!==d){t=S.p.today={date:d,words:planNew(),step:0,done:false,started:false,extra:0};saveQuiet()}
+  else if(!t.started&&!t.done){const nw=planNew();if(nw.join()!==t.words.join()){t.words=nw;saveQuiet()}}
+  return t;
+}
+
+/* ---- 音声：Netlify上の音声 → なければ端末の読み上げ ---- */
+let audio=null,objURL=null,token=0,voices=[],pend=null;const blobCache={};
+async function getShared(k){
+  if(blobCache[k])return blobCache[k];
+  try{const r=await fetch('audio/'+fileOf(k));if(!r.ok)return null;const b=await r.blob();
+    if(!b.size||/text|html/i.test(b.type))return null;blobCache[k]=b;return b}catch(e){return null}
+}
+async function checkShared(){
+  S.status='音声を確認中…';render();
+  let ok=0;const miss=[];
+  for(const k of ALL_KEYS){(await getShared(k))?ok++:miss.push(fileOf(k))}
+  S.shared=ok;S.audioCheckedAt=new Date().toISOString();LS.set(SK.audioCheck,JSON.stringify({count:ok,total:ALL_KEYS.length,date:S.audioCheckedAt}));
+  S.status=`音声：${ok} / ${ALL_KEYS.length}件 見つかりました。`+(miss.length?`（見つからない：${miss.join('、')}）`:'すべてそろっています。この端末ではオフラインでも再生できます。');
+  render();
+}
+function enVoices(){return voices.filter(v=>/^en([-_]|$)/i.test(v.lang))}
+function pickVoice(){const ev=enVoices();if(S.voiceURI!=='auto')return ev.find(v=>v.voiceURI===S.voiceURI);const rk=v=>(/^en[-_]US$/i.test(v.lang)?100:0)+(v.localService?20:0);return ev.sort((a,b)=>rk(b)-rk(a))[0]}
+function stop(){
+  document.body.classList.remove('audio-playing');token++;
+  if(audio){audio.onended=null;audio.onerror=null;audio.pause();audio=null}
+  if(objURL){URL.revokeObjectURL(objURL);objURL=null}
+  if(typeof speechSynthesis!=='undefined')speechSynthesis.cancel();
+  if(pend){const f=pend;pend=null;f()}
+}
+/* 再生が終わったら true、途中で止められたら false を返す */
+function speak(text,slow){
+  stop();const t=token;document.body.classList.add('audio-playing');
+  return new Promise(res=>{
+    let finished=false,to=null;
+    const fin=()=>{if(finished)return;finished=true;if(to)clearTimeout(to);if(pend===fin)pend=null;if(t===token)document.body.classList.remove('audio-playing');res(t===token)};
+    pend=fin;to=setTimeout(fin,6000);
+    const tts=()=>{
+      if(t!==token||typeof speechSynthesis==='undefined')return fin();
+      const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=slow?.82:1;u.pitch=1;
+      const v=pickVoice();if(v)u.voice=v;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);
+    };
+    (async()=>{try{
+      const blob=await getShared(text.toLowerCase());
+      if(t!==token)return fin();
+      if(!blob)return tts();
+      const url=URL.createObjectURL(blob);objURL=url;
+      const a=new Audio(url);audio=a;a.playbackRate=slow?.82:1;a.onended=fin;a.onerror=tts;
+      await a.play();
+    }catch(e){tts()}})();
+  });
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---- 正解演出 ---- */
+let lastFx=-1;
+function celebrate(big){
+  let i;do{i=Math.floor(Math.random()*FX.length)}while(i===lastFx);lastFx=i;
+  const f=FX[i],n=big?36:18,layer=document.createElement('div');layer.className='fx';
+  for(let k=0;k<n;k++){
+    const e=document.createElement('i');e.innerHTML=fluentHTML(pick(f.items));
+    e.style.fontSize=(22+Math.random()*(big?30:20))+'px';
+    const d=(1.6+Math.random()*1.4).toFixed(2),delay=(Math.random()*.5).toFixed(2);
+    if(f.type==='fall'){e.style.left=Math.random()*100+'vw';e.style.top='-8vh';e.style.animation=`fall ${d}s linear ${delay}s forwards`}
+    else if(f.type==='rise'){e.style.left=Math.random()*100+'vw';e.style.bottom='-8vh';e.style.animation=`rise ${d}s ease-out ${delay}s forwards`}
+    else{const a=Math.random()*Math.PI*2,r=120+Math.random()*(big?260:180);e.style.left='50%';e.style.top='45%';e.style.setProperty('--x',Math.cos(a)*r+'px');e.style.setProperty('--y',Math.sin(a)*r+'px');e.style.animation=`burst ${(d*.6).toFixed(2)}s ease-out ${(delay/3).toFixed(2)}s forwards`}
+    layer.appendChild(e);
+  }
+  document.body.appendChild(layer);setTimeout(()=>layer.remove(),4000);
+  if(navigator.vibrate)try{navigator.vibrate(big?[40,60,40,60,80]:40)}catch(e){}
+}
+
+/* ---- きょうのえいご ---- */
+function startLesson(){
+  stop();const t=ensureToday();
+  const L={extra:t.done,noNew:false,words:[],review:[],step:0,i:0,queue:[],between:false,reward:false};
+  if(t.done){
+    const base=t.words.filter(e=>S.p.w[e]);
+    const more=shuffle(introPool().filter(e=>!base.includes(e))).slice(0,Math.max(0,4-base.length));
+    L.words=[...base,...more];L.review=dueReview(L.words,2);
+  }else if(t.words.length){L.words=t.words.slice();L.review=dueReview(L.words,3)}
+  else{L.noNew=true;L.words=dueReview([],3);if(!L.words.length)L.words=shuffle(introPool()).slice(0,3)}
+  if(!L.words.length){S.status='ことばが ありません。せっていで ステップを えらんでください。';go('home');return}
+  t.started=true;saveQuiet();
+  S.L=L;S.streak=0;S.screen='lesson';
+  buildStep(L.extra||L.noNew?Math.max(2,L.extra?2:t.step+1):t.step+1);
+}
+function makeQueue(n){
+  const L=S.L,W=L.words,rec=L.extra||L.noNew;let q=[];
+  if(n===1)q=W.map(en=>({t:'intro',en}));
+  else if(n===2)q=shuffle(W).map(en=>({t:'A',en,opts:opts(en,Math.max(2,Math.min(3,W.length)),W),rec}));
+  else if(n===3){q=shuffle(W).map(en=>({t:'A',en,opts:opts(en,2,introPool()),rec:true}))}
+  else if(n===4)q=shuffle([...W.map(en=>({t:'B',en,opts:opts(en,2,W),rec:true})),...L.review.map(en=>({t:'A',en,opts:opts(en,optN(en),introPool()),rec:true}))]);
+  else if(n===5)q=W.map(en=>({t:'C',en}));
+  return q.filter(x=>!x.opts||x.opts.length>=2);
+}
+function buildStep(n){
+  const L=S.L,t=S.p.today;
+  if(n>=6)return goReward();
+  L.step=n;L.queue=makeQueue(n);L.i=0;L.between=false;
+  if(!L.queue.length){if(!L.extra){t.step=Math.max(t.step,n);saveQuiet()}return buildStep(n+1)}
+  startItem();
+}
+function startItem(){
+  const list=S.screen==='lesson'?S.L.queue:S.G.items,i=S.screen==='lesson'?S.L.i:S.G.i;
+  S.cur=list[i];S.it={phase:0,heard:[],done:null,miss:false,rev:null,busy:false,solved:false,shake:null,bsel:-1};
+  if(S.cur.t==='intro')introduce(S.cur.en);
+  render();if(window.scrollTo)window.scrollTo(0,0);
+  const it=S.it,c=S.cur;
+  setTimeout(()=>{
+    if(S.it!==it)return;
+    if(c.t==='intro')speak(c.en).then(()=>setTimeout(()=>{if(S.it===it&&!it.phase){it.phase=1;render()}},500));
+    else if(['A','house','hide'].includes(c.t))speak(c.en);
+  },350);
+}
+function next(){
+  stop();
+  if(S.screen==='lesson'){const L=S.L;L.i++;if(L.i<L.queue.length)return startItem();
+    if(!L.extra){S.p.today.step=Math.max(S.p.today.step,L.step);saveQuiet()}
+    if(L.step>=5)return goReward();
+    L.between=true;render();if(window.scrollTo)window.scrollTo(0,0);
+  }else if(S.screen==='game'){const G=S.G;G.i++;if(G.i<G.items.length)return startItem();
+    G.over=true;S.p.games=(S.p.games||0)+1;markDay();saveQuiet();render();
+    if(G.type!=='C'&&G.score>=G.items.length-1)setTimeout(()=>celebrate(true),200);
+  }
+}
+function goReward(){
+  const L=S.L,t=S.p.today;L.reward=true;L.step=6;
+  if(!L.extra&&!t.done){t.done=true;t.step=6;S.p.lessons=(S.p.lessons||0)+1;L.sticker=true}
+  else t.extra=(t.extra||0)+1;
+  markDay();saveQuiet();render();
+  setTimeout(()=>celebrate(true),200);speak(pick(['great job','awesome','you are a star']));
+}
+
+/* ---- 回答 ---- */
+function good(){
+  const it=S.it,c=S.cur;S.streak++;
+  const combo=S.streak%3===0;let pr;
+  do{pr=combo?COMBO_PRAISE:pick(PRAISE)}while(!combo&&pr.en===S.lastPr);
+  S.lastPr=pr.en;
+  it.done={ok:true,cheer:pr,char:pick(CHARS),anim:pick(ANIMS)};
+  if(c.rec&&!it.miss)record(c.en,true);
+  if(S.screen==='game'&&!it.miss)S.G.score++;
+  celebrate(combo);render();speak(pr.en);
+}
+function miss(){const it=S.it,c=S.cur;S.streak=0;if(c.rec&&!it.miss)record(c.en,false);it.miss=true}
+function pickA(en){
+  const it=S.it,c=S.cur;if(it.done)return;
+  if(en===c.en)return good();
+  miss();it.done={ok:false,picked:en};render();speak(c.en);
+}
+function bPlay(i){const it=S.it;if(!it.heard.includes(i))it.heard.push(i);render();speak(S.cur.opts[i].en)}
+function bSel(i){
+  const it=S.it,c=S.cur;if(it.done)return;it.bsel=i;
+  if(c.opts[i].en===c.en)return good();
+  miss();it.done={ok:false};render();speak(c.en);
+}
+function bush(en){
+  const it=S.it,c=S.cur;if(it.done||it.busy)return;
+  if(en===c.en){it.rev=en;return good()}
+  miss();it.rev=en;it.busy=true;render();
+  speak(en).then(()=>setTimeout(()=>{if(S.it!==it)return;it.rev=null;it.busy=false;render();speak(c.en)},400));
+}
+function dropItem(en){
+  const it=S.it,c=S.cur;if(it.done||it.busy)return;
+  if(en===c.en){it.solved=true;return good()}
+  miss();it.shake=en;it.busy=true;render();
+  speak(en).then(()=>{if(S.it!==it)return;it.shake=null;it.busy=false;render();speak(c.en)});
+}
+
+/* ---- えいごゲーム（紹介済みの ことばだけで あそぶ） ---- */
+function startGame(type){
+  stop();const g=GAMES.find(x=>x.t===type),pool=introPool();
+  if(!g||pool.length<g.min){go('games');return}
+  const ranked=shuffle(pool).sort((a,b)=>prio(a)-prio(b));
+  const top=ranked.slice(0,Math.max(3,Math.min(6,ranked.length)));
+  const targets=[];
+  for(let i=0;i<5;i++){let x,k=0;do{x=pick(top)}while(targets.length&&x===targets[targets.length-1]&&top.length>1&&k++<20);targets.push(x)}
+  const mk=en=>type==='C'?{t:'C',en}:{t:type,en,rec:true,
+    opts:opts(en,type==='B'?Math.min(3,optN(en)):type==='A'?optN(en):Math.min(4,Math.max(3,optN(en))),pool)};
+  S.G={type,i:0,items:targets.map(mk).filter(x=>!x.opts||x.opts.length>=2),score:0,over:false};
+  if(!S.G.items.length){go('games');return}
+  S.streak=0;S.screen='game';startItem();
+}
+
+/* シールは30枚ごと。常に次の30枚を先行準備する（0～30回で60枚）。 */
+function dailyCount(){return (Math.floor(Math.max(0,(S.p.lessons||0)-1)/30)+2)*30}
+function dailySticker(n){return {id:'day'+n,daily:true,icon:DAILY_ICONS[(n-1)%30],name:`${n}かいめの ぼうけん`,ok:p=>(p.lessons||0)>=n}}
+function allStickers(){return [...Array.from({length:dailyCount()},(_,i)=>dailySticker(i+1)),...STICKERS.filter(s=>!s.daily)]}
+function stickerCondition(s){
+ if(s.daily)return `「きょうの えいご」を ${Number(s.id.slice(3))}回 完了する`;
+ const m={first:'英単語を1個紹介',five:'英単語を5個紹介',ten:'英単語を10個紹介',twenty:'英単語を20個紹介',forty:'英単語を40個紹介',sixty:'英単語を60個紹介',eighty:'英単語を80個紹介',known10:'10語を「おぼえた」にする',known30:'30語を「おぼえた」にする',known60:'60語を「おぼえた」にする',quiz10:'問題に累計10回答える',quiz30:'問題に累計30回答える',quiz100:'問題に累計100回答える',game5:'英語ゲーム5回完了',game20:'英語ゲーム20回完了',days3:'異なる3日間学習',days7:'異なる7日間学習',days30:'異なる30日間学習'};
+ return s.id.startsWith('complete-')?`「${CATMAP[s.id.slice(9)]?.name||'カテゴリー'}」の全単語をおぼえる`:m[s.id]||'条件達成';
+}
+/* ---- シール ---- */
+function checkAward(){
+  if(S.award)return;
+  if(S.screen==='lesson'&&!(S.L&&S.L.reward))return;
+  if(S.screen==='game'&&!(S.G&&S.G.over))return;
+  const n=allStickers().find(s=>!S.p.stickers.includes(s.id)&&s.ok(S.p));
+  if(n){S.p.stickers.push(n.id);saveQuiet();S.award=n}
+}
+/* シール帳の編集：画像は IndexedDB、名前は localStorage（端末内のみ・Netlifyには送信しない） */
+let stDb=null;
+function stOpen(){return new Promise((ok,fail)=>{if(!window.indexedDB)return fail(Error('IndexedDB非対応'));const r=indexedDB.open('eigo-land-sticker-images',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('images'))r.result.createObjectStore('images')};r.onsuccess=()=>ok(r.result);r.onerror=()=>fail(r.error)})}
+function stOp(mode,fn){return new Promise((ok,fail)=>{const tx=stDb.transaction('images',mode),r=fn(tx.objectStore('images'));tx.oncomplete=()=>ok(r&&r.result);tx.onerror=()=>fail(tx.error)})}
+async function stLoad(){try{stDb=await stOpen();const keys=await stOp('readonly',s=>s.getAllKeys());for(const k of keys||[]){const b=await stOp('readonly',s=>s.get(k));if(b)S.stImages[k]=URL.createObjectURL(b)}render()}catch(e){}}
+const ORDER_KEY=SK.stickerOrder;
+const EMOJI_KEY=SK.stickerEmojis;
+S.stEmojis=load(EMOJI_KEY,{});
+S.stOrder=(()=>{try{return JSON.parse(lsRead(ORDER_KEY)||'{}')}catch{return {}}})();
+function sourceId(slot){return S.stOrder[slot]||slot}
+function displaySticker(x){const id=sourceId(x.id);return allStickers().find(s=>s.id===id)||x}
+function stLabel(x){const v=S.stNames[x.id];return (v&&typeof v==='object'?v.name:v)||x.name}
+function stPicture(x){return S.stImages[x.id]?`<img class="stimg" src="${S.stImages[x.id]}" alt="">`:(S.stEmojis[x.id]||x.icon)}
+async function stSave(id,file){
+ if(!stDb)throw Error('保存先がありません');
+ const u=URL.createObjectURL(file),img=new Image();
+ try{await new Promise((ok,fail)=>{img.onload=ok;img.onerror=fail;img.src=u});
+ const scale=Math.min(1,256/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ const blob=await new Promise(ok=>c.toBlob(ok,'image/png'));if(!blob)throw Error('変換失敗');await stOp('readwrite',st=>st.put(blob,id));
+ if(S.stImages[id])URL.revokeObjectURL(S.stImages[id]);S.stImages[id]=URL.createObjectURL(blob);
+ }finally{URL.revokeObjectURL(u)}
+}
+async function stUpload(id,file){try{if(!file||!file.type.startsWith('image/'))throw Error();await stSave(id,file);delete S.stEmojis[id];LS.set(EMOJI_KEY,JSON.stringify(S.stEmojis));S.status='画像を保存しました'}catch(e){S.status='画像を保存できませんでした'}render()}
+async function stBulk(files){
+ const daily=allStickers().filter(x=>x.daily),list=S.editType==='special'?allStickers().filter(x=>!x.daily):daily.slice((S.editPage||0)*30,((S.editPage||0)+1)*30);
+ const ids=list.map(x=>sourceId(x.id));const targets=[...ids.filter(id=>!S.stImages[id]),...ids.filter(id=>S.stImages[id])];
+ let ok=0,ng=0;const arr=Array.from(files||[]).filter(f=>f.type.startsWith('image/'));
+ for(let i=0;i<Math.min(arr.length,targets.length);i++){try{await stSave(targets[i],arr[i]);ok++}catch(e){ng++}}
+ S.status=`${ok}枚を登録しました${ng?'（失敗 '+ng+'枚）':''}。`+(arr.length>targets.length?'余分な画像は登録しませんでした。':'');render();
+}
+function swapSticker(from,to){
+ if(!from||from===to){S.swapFrom=null;render();return}
+ const a=sourceId(from),b=sourceId(to);S.stOrder[from]=b;S.stOrder[to]=a;
+ // avoid persisting identity mappings
+ for(const k of [from,to])if(S.stOrder[k]===k)delete S.stOrder[k];
+ LS.set(ORDER_KEY,JSON.stringify(S.stOrder));S.swapFrom=null;S.status='画像を入れ替えました';render();
+}
+async function stReset(id){
+  if(!confirm('このシールの画像をデフォルトに戻しますか？'))return;
+  delete S.stEmojis[id];LS.set(EMOJI_KEY,JSON.stringify(S.stEmojis));
+  if(stDb)try{await stOp('readwrite',s=>s.delete(id))}catch(e){}
+  if(S.stImages[id]){URL.revokeObjectURL(S.stImages[id]);delete S.stImages[id]}
+  S.status='もとに もどしました';render();
+}
+const EMOJI_GROUPS={
+ 'どうぶつ':'🐱 🐶 🐰 🐻 🐼 🦊 🦁 🐯 🐨 🐸 🐧 🐣 🦄 🐬 🦋 🐢 🐙 🐘 🐹 🐵 🐝 🐞 🐠 🦉',
+ 'たべもの':'🍎 🍓 🍇 🍒 🍑 🍉 🍌 🍍 🍰 🧁 🍩 🍦 🍭 🍬 🍪 🍕 🍔 🍞 🥐 🍋 🥕',
+ 'のりもの':'🚗 🚕 🚌 🚒 🚑 🚓 🚲 🚂 🚀 ✈️ 🚁 🚢 🛵 🚜',
+ 'しぜん':'🌸 🌷 🌻 🌹 🌺 🌼 🌈 ⭐ 🌟 🌙 ☀️ ☁️ ❄️ 🌳 🍀 🌿 🌴',
+ 'かわいい':'🎀 💖 💗 💕 💝 💎 👑 🎁 🎈 🎉 🎊 🧸 🎨 🎮 🏆 🐾 ✨'
+};
+function vEmojiPicker(){
+ if(!S.emojiTarget)return '';
+ const g=S.emojiGroup||'どうぶつ',choices=EMOJI_GROUPS[g].split(' ').filter(e=>fluentURL(e));
+ return `<div class="modal" role="dialog" aria-modal="true"><div class="panel emoji-panel"><h2>😀 絵文字をえらぶ</h2><div class="emoji-tabs">${Object.keys(EMOJI_GROUPS).map(x=>`<button class="${x===g?'on':''}" data-a="emojiGroup" data-v="${x}">${x}</button>`).join('')}</div><div class="emoji-grid">${choices.map(e=>`<button data-a="emojiPick" data-v="${e}" aria-label="${e}">${fluentHTML(e)}</button>`).join('')}</div><button class="btn" data-a="emojiClose">とじる</button></div></div>`;
+}
+async function setStickerEmoji(e){
+ const id=S.emojiTarget;if(!id||!fluentURL(e))return;
+ S.stEmojis[id]=e;LS.set(EMOJI_KEY,JSON.stringify(S.stEmojis));
+ if(stDb)try{await stOp('readwrite',st=>st.delete(id))}catch(err){}
+ if(S.stImages[id]){URL.revokeObjectURL(S.stImages[id]);delete S.stImages[id]}
+ S.emojiTarget=null;S.status='絵文字を変更しました';render();
+}
+async function resetStickerPage(){
+ const special=S.editType==='special',page=S.editPage||0;
+ const list=special?allStickers().filter(x=>!x.daily):allStickers().filter(x=>x.daily).slice(page*30,page*30+30);
+ if(!confirm(`このページの${list.length}枚の画像をすべて初期化しますか？\n獲得状況・学習記録は消えません。`))return;
+ const ids=new Set(list.map(x=>x.id));
+ // Reset the selected slots and undo cross-page exchanges without changing names or awards.
+ const order={...S.stOrder};for(const [slot,src] of Object.entries(order))if(ids.has(slot)||ids.has(src))delete S.stOrder[slot];
+ LS.set(ORDER_KEY,JSON.stringify(S.stOrder));
+ for(const id of ids){delete S.stEmojis[id];if(stDb)try{await stOp('readwrite',st=>st.delete(id))}catch(e){}if(S.stImages[id]){URL.revokeObjectURL(S.stImages[id]);delete S.stImages[id]}}
+ LS.set(EMOJI_KEY,JSON.stringify(S.stEmojis));S.swapFrom=null;S.status='ページの画像を初期化しました';render();
+}
+
+/* シール帳バックアップ: images are PNG blobs in IndexedDB, other sticker settings in localStorage. */
+const APP_VERSION='2.10.2', ST_BACKUP_FORMAT='eigo-land-stickers', ST_BACKUP_SCHEMA=1;
+const ST_MAX_BACKUP=25*1024*1024,ST_MAX_IMAGE=2*1024*1024;
+function stBackupIds(){return new Set([...allStickers().map(s=>s.id),...Array.from({length:3000},(_,i)=>'day'+(i+1))])}
+function stReadBlob(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(blob)})}
+function stDecodeBlob(data){const m=/^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(data);if(!m)throw Error('画像形式が不正です');const raw=atob(m[2]);if(raw.length>ST_MAX_IMAGE)throw Error('画像が大きすぎます');const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return new Blob([bytes],{type:'image/'+m[1]})}
+async function exportStickers(){
+ try{
+  if(!stDb)stDb=await stOpen();
+  const images={},keys=await stOp('readonly',store=>store.getAllKeys());
+  for(const id of keys||[]){const b=await stOp('readonly',store=>store.get(id));if(b instanceof Blob)images[id]=await stReadBlob(b)}
+  const backup={format:ST_BACKUP_FORMAT,schema:ST_BACKUP_SCHEMA,appVersion:APP_VERSION,createdAt:new Date().toISOString(),images,emojis:{...S.stEmojis},order:{...S.stOrder},awards:[...S.p.stickers]};
+  const json=JSON.stringify(backup),blob=new Blob([json],{type:'application/json'}),url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='eigo-land-stickers-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  S.status=`バックアップを作成しました（画像${Object.keys(images).length}枚）。ダウンロード先に保存されたことをご確認ください。`;
+ }catch(e){S.status='エクスポート失敗：'+e.message}render();
+}
+function validateStickerBackup(x){
+ if(!x||x.format!==ST_BACKUP_FORMAT||x.schema!==ST_BACKUP_SCHEMA)throw Error('対応していないバックアップ形式です');
+ if(!x.images||!x.emojis||!x.order||!Array.isArray(x.awards))throw Error('必要な項目がありません');
+ const ids=stBackupIds(),isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+ if(!isObj(x.images)||!isObj(x.emojis)||!isObj(x.order))throw Error('データ形式が不正です');
+ const images={};for(const [id,data] of Object.entries(x.images)){if(!ids.has(id)||typeof data!=='string')throw Error('画像IDが不正です');images[id]=stDecodeBlob(data)}
+ const emojis={};for(const [id,e] of Object.entries(x.emojis)){if(!ids.has(id)||typeof e!=='string'||e.length>24)throw Error('絵文字データが不正です');emojis[id]=e}
+ const order={};for(const [id,to] of Object.entries(x.order)){if(!ids.has(id)||!ids.has(to))throw Error('配置データが不正です');order[id]=to}
+ const awards=[];for(const id of x.awards){if(typeof id!=='string'||!ids.has(id))throw Error('獲得情報が不正です');if(!awards.includes(id))awards.push(id)}
+ return {images,emojis,order,awards};
+}
+async function importStickers(file){
+ if(!file)return;
+ try{
+  if(file.size>ST_MAX_BACKUP)throw Error('ファイルが25MBを超えています');
+  const data=validateStickerBackup(JSON.parse(await file.text()));
+  const count=Object.keys(data.images).length;
+  if(!confirm(`バックアップの内容：画像${count}枚、絵文字${Object.keys(data.emojis).length}件、獲得済み${data.awards.length}枚。\n現在のシール帳設定と獲得状況を上書きします。学習記録は変更しません。\n復元しますか？`))return;
+  if(!stDb)stDb=await stOpen();
+  // All image changes are one IndexedDB transaction. A failure aborts the image replacement.
+  await new Promise((resolve,reject)=>{
+   const tx=stDb.transaction('images','readwrite'),store=tx.objectStore('images');
+   // 一括削除（clear）は使わず、このアプリの画像キーを1件ずつ削除してから書き込む
+   const kr=store.getAllKeys();kr.onsuccess=()=>{for(const k of kr.result)store.delete(k);for(const [id,blob] of Object.entries(data.images))store.put(blob,id)};
+   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('画像の保存に失敗しました'));
+  });
+  LS.setStrict(EMOJI_KEY,JSON.stringify(data.emojis));LS.setStrict(ORDER_KEY,JSON.stringify(data.order));
+  const progress={...S.p,stickers:data.awards};LS.setStrict(KEY,JSON.stringify(progress));
+  S.p=progress;S.stEmojis=data.emojis;S.stOrder=data.order;
+  for(const url of Object.values(S.stImages))URL.revokeObjectURL(url);S.stImages={};
+  for(const [id,blob] of Object.entries(data.images))S.stImages[id]=URL.createObjectURL(blob);
+  S.award=null;S.status=`復元しました（画像${count}枚）。`;
+ }catch(e){S.status='インポート失敗：'+e.message}render();
+}
+
+/* v2.9.0 まとめてバックアップ（シール帳＋学習進捗）。旧形式（シール帳のみ）も読み込み可。 */
+const FULL_BACKUP_FORMAT='eigo-land-backup';
+const isPlain=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const isDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
+const isInt=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
+const isWordKey=k=>typeof k==='string'&&/^[A-Za-z][A-Za-z' .-]{0,39}$/.test(k);
+async function readStickerImages(){
+ if(!stDb)stDb=await stOpen();
+ const images={},keys=await stOp('readonly',s=>s.getAllKeys());
+ for(const id of keys||[]){const b=await stOp('readonly',s=>s.get(id));if(b instanceof Blob)images[id]=await stReadBlob(b)}
+ return images;
+}
+function downloadJSON(obj,name){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+async function exportAll(){
+ try{
+  const images=await readStickerImages();
+  const data={format:FULL_BACKUP_FORMAT,schema:1,appVersion:APP_VERSION,createdAt:new Date().toISOString(),
+   stickers:{images,emojis:{...S.stEmojis},order:{...S.stOrder}},
+   progress:clone(S.p),
+   learning:{stage:S.cfg.stage,newCount:S.cfg.newCount||1,newStage:!!S.cfg.newStage}};
+  validateFullBackup(data);
+  downloadJSON(data,'eigo-land-backup-'+today()+'.json');
+  S.status=`まとめてバックアップを作成しました（画像${Object.keys(images).length}枚・ことば${Object.keys(S.p.w).length}語）。ダウンロード先をご確認ください。`;
+ }catch(e){S.status='エクスポート失敗：'+e.message}render();
+}
+function validateProgress(p){
+ if(!isPlain(p))throw Error('学習記録がありません');
+ if(!isPlain(p.w))throw Error('単語の記録が不正です');
+ const w={};
+ for(const [k,s] of Object.entries(p.w)){
+  if(!isWordKey(k)||!isPlain(s))throw Error('単語の記録が不正です：'+String(k).slice(0,20));
+  if(!isDate(s.intro)||!isDate(s.due)||!(s.lastOk===''||isDate(s.lastOk))||typeof s.known!=='boolean'||
+     !isInt(s.right)||!isInt(s.wrong)||!isInt(s.streak)||!isInt(s.okDays))throw Error('単語の記録が不正です：'+k);
+  w[k]={intro:s.intro,right:s.right,wrong:s.wrong,streak:s.streak,okDays:s.okDays,lastOk:s.lastOk,due:s.due,known:s.known};
+ }
+ if(!Array.isArray(p.days)||p.days.length>20000||p.days.some(d=>!isDate(d)))throw Error('学習日の記録が不正です');
+ if(!Array.isArray(p.stickers))throw Error('シール獲得情報が不正です');
+ const ids=stBackupIds(),stickers=[];
+ for(const id of p.stickers){if(typeof id!=='string'||!ids.has(id))throw Error('シール獲得情報が不正です');if(!stickers.includes(id))stickers.push(id)}
+ for(const k of ['lessons','games','quizTotal','quizCorrect'])if(!isInt(p[k]))throw Error('学習回数の記録が不正です');
+ if(p.quizCorrect>p.quizTotal)throw Error('正答数の記録が不正です');
+ let t=null;
+ if(p.today!==null&&p.today!==undefined){
+  const x=p.today;
+  if(!isPlain(x)||!isDate(x.date)||!Array.isArray(x.words)||x.words.some(e=>!isWordKey(e))||!isInt(x.step,0,6)||
+     typeof x.done!=='boolean'||typeof x.started!=='boolean'||!isInt(x.extra||0))throw Error('きょうの えいご の記録が不正です');
+  t={date:x.date,words:[...x.words],step:x.step,done:x.done,started:x.started,extra:x.extra||0};
+ }
+ return {w,lessons:p.lessons,games:p.games,days:[...new Set(p.days)],stickers,quizTotal:p.quizTotal,quizCorrect:p.quizCorrect,today:t};
+}
+function validateFullBackup(x){
+ if(!isPlain(x)||x.format!==FULL_BACKUP_FORMAT||x.schema!==1)throw Error('対応していないバックアップ形式です');
+ if(!isPlain(x.stickers))throw Error('シール帳のデータがありません');
+ const st=validateStickerBackup({format:ST_BACKUP_FORMAT,schema:ST_BACKUP_SCHEMA,images:x.stickers.images,emojis:x.stickers.emojis,order:x.stickers.order,awards:Array.isArray(x.progress&&x.progress.stickers)?x.progress.stickers:[]});
+ const progress=validateProgress(x.progress);
+ const l=x.learning;
+ if(!isPlain(l)||!STAGES.some(s=>s.n===l.stage)||!isInt(l.newCount,1,3)||typeof l.newStage!=='boolean')throw Error('学習設定が不正です');
+ return {images:st.images,emojis:st.emojis,order:st.order,awards:progress.stickers,progress,learning:{stage:l.stage,newCount:l.newCount,newStage:l.newStage}};
+}
+function idbReplace(images){
+ return new Promise((resolve,reject)=>{
+  const tx=stDb.transaction('images','readwrite'),store=tx.objectStore('images');
+  // 一括削除（clear）は使わず、このアプリの画像キーを1件ずつ削除してから書き込む
+  const kr=store.getAllKeys();kr.onsuccess=()=>{for(const k of kr.result)store.delete(k);for(const [id,blob] of Object.entries(images))store.put(blob,id)};
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('画像の保存に失敗しました'));
+ });
+}
+async function importBackup(file){
+ if(!file||S.importing)return;
+ S.importing=true;
+ try{
+  if(file.size>ST_MAX_BACKUP)throw Error('ファイルが25MBを超えています');
+  const raw=JSON.parse(await file.text());
+  const full=isPlain(raw)&&raw.format===FULL_BACKUP_FORMAT;
+  const d=full?validateFullBackup(raw):validateStickerBackup(raw);
+  const count=Object.keys(d.images).length;
+  const scope=full
+   ?`学習記録（ことば${Object.keys(d.progress.w).length}語・完了${d.progress.lessons}回・学習日数${d.progress.days.length}日）と学習ステップも上書きします。`
+   :'シール帳だけを上書きします。学習記録は変更しません（旧形式のファイルです）。';
+  if(!confirm(`シール帳：画像${count}枚・絵文字${Object.keys(d.emojis).length}件・獲得済み${d.awards.length}枚\n${scope}\n現在のデータに上書きしますか？`)){S.status='復元をキャンセルしました。';return}
+  if(!stDb)stDb=await stOpen();
+  stop();
+  // 失敗時に戻せるよう、現在の画像と保存値を退避
+  const oldImages={},oldKeys=await stOp('readonly',s=>s.getAllKeys());
+  for(const id of oldKeys||[]){const b=await stOp('readonly',s=>s.get(id));if(b instanceof Blob)oldImages[id]=b}
+  const nextP=full?{...d.progress}:{...S.p,stickers:d.awards};
+  const nextCfg=full?{...S.cfg,...d.learning}:S.cfg;
+  const writes=[[EMOJI_KEY,JSON.stringify(d.emojis)],[ORDER_KEY,JSON.stringify(d.order)],[KEY,JSON.stringify(nextP)]];
+  if(full)writes.push([CFG_KEY,JSON.stringify(nextCfg)]);
+  const before=writes.map(([k])=>[k,LS.get(k)]);
+  await idbReplace(d.images);
+  try{for(const [k,v] of writes)LS.setStrict(k,v)}
+  catch(err){
+   for(const [k,v] of before){try{v===null?LS.remove(k):LS.setStrict(k,v)}catch(_){}}
+   try{await idbReplace(oldImages)}catch(_){}
+   throw Error('保存容量が不足したため、元のデータに戻しました');
+  }
+  if(full){LS.remove(SESSION_KEY);S.L=null;S.G=null;S.it=null;S.cur=null;S.cfg=nextCfg;document.title=appName()}
+  S.p=nextP;S.stEmojis=d.emojis;S.stOrder=d.order;
+  for(const url of Object.values(S.stImages))URL.revokeObjectURL(url);S.stImages={};
+  for(const [id,blob] of Object.entries(d.images))S.stImages[id]=URL.createObjectURL(blob);
+  S.award=null;
+  S.status=full?`シール帳と学習記録を復元しました（画像${count}枚・ことば${Object.keys(d.progress.w).length}語）。`:`シール帳を復元しました（画像${count}枚）。`;
+ }catch(e){S.status='インポート失敗：'+(e instanceof SyntaxError?'JSONファイルを読み込めません':e.message)}
+ finally{S.importing=false;render()}
+}
+/* 子どもが誤って設定を開かないよう、簡単な計算で確認 */
+function parentGate(){const a=11+Math.floor(Math.random()*30),b=11+Math.floor(Math.random()*30);const v=prompt(`おうちの かたへ：${a} + ${b} = ?`);return v!==null&&+v===a+b}
+function setStage(n){
+  if(n===S.cfg.stage)return;
+  if(n<S.cfg.stage&&!confirm(`ステップ${n}に もどしますか？（学習記録は消えません）`))return;
+  if(n>S.cfg.stage){S.cfg.newStage=true;S.status=`ステップ${n}を ひらきました。あたらしい ことばは「きょうの えいご」で 少しずつ でてきます。`}
+  else{S.cfg.newStage=false;S.status=`ステップ${n}に もどしました。`}
+  S.cfg.stage=n;saveCfg();render();
+}
+function go(s){stop();S.screen=s;if(s!=='settings')S.status='';render();if(window.scrollTo)window.scrollTo(0,0)}
+
+/* ===== 画面 ===== */
+const starRow=n=>`<span class="stars">${'⭐'.repeat(n)}<span class="off">${'☆'.repeat(6-n)}</span></span>`;
+function vHome(){
+  const t=ensureToday(),p=S.p,ws=t.words.map(e=>WMAP[e]).filter(Boolean);
+  const remaining=enabledWords().filter(w=>!p.w[w.en]).length;
+  let card;
+  if(!t.done){
+    const sub=ws.length?`${CATMAP[ws[0].cat].name}の ことばで あそぼう！`:'おさらいで あそぼう！';
+    card=`<div class="today"><div class="ttl">🌟 きょうの えいご</div><div class="temo">${ws.length?ws.map(w=>w.emoji).join(' '):'🔁'}</div><div class="tsub">${sub}</div>
+    <button class="pill pink wide" data-a="startLesson">${t.step>0?'▶ つづきから':'▶ あそびを はじめる'}</button>${starRow(t.step)}<div class="note">5ふんくらいで おわるよ</div></div>`;
+  }else{
+    card=`<div class="today done"><div class="ttl">🎉 きょうは クリア！</div><div class="temo">${ws.map(w=>w.emoji).join(' ')||'⭐'}</div>${starRow(6)}
+    <button class="pill purple wide" data-a="startLesson">▶ もういちど あそぶ</button><div class="note">${remaining?'あしたは あたらしい ことばが でるよ':'おさらいで あそぼう'}</div></div>`;
+  }
+  return `<div class="panel hello"><span class="hop" style="font-size:44px">🐱</span><div class="greet">${call()}きょうも いっしょに あそぼう！</div>
+  <div class="mini">🌱 ${nIntro(p)} ことば　⭐ ${nKnown(p)} おぼえた　🎀 ${p.stickers.length} シール</div></div>`
+  +(S.cfg.newStage?`<button class="newbox" data-a="seeNew"><b>🎁 あたらしい ことばが ふえたよ！</b>きょうの えいごで でてくるよ</button>`:'')
+  +card
+  +`<div class="grid"><button class="card" style="background:#e0e7ff" data-a="games"><span class="ci">🎮</span><b>えいごゲーム</b><small>おぼえた ことばで あそぼう</small></button>
+  <button class="card" style="background:#fce7f3" data-a="words"><span class="ci">📚</span><b>ことばずかん</b><small>すきな ことばを きこう</small></button></div>
+  <button class="card wide" style="background:#fef3c7;margin-top:12px" data-a="stickers"><span class="ci">🎀</span><b>シールちょう</b><small>あつめた シールを みよう</small></button>`;
+}
+function vFb(){
+  const it=S.it,c=S.cur;if(!it.done)return'';const w=WMAP[c.en];
+  const list=S.screen==='lesson'?S.L.queue:S.G.items,i=S.screen==='lesson'?S.L.i:S.G.i,last=i===list.length-1;
+  const ans=`<div class="ans">${w.emoji} ${esc(cap(w.en))} = ${w.jp}</div><button class="link" data-a="say" data-en="${esc(w.en)}">🔊 もういちど きく</button>`;
+  const nx=`<button class="pill pink wide" data-a="next">${last?'できた！ ▶':'つぎへ ▶'}</button>`;
+  if(it.done.ok)return `<div class="panel fbk"><div style="font-size:52px"><span class="${it.done.anim}">${it.done.char}</span></div><div class="praise">${esc(cap(it.done.cheer.en))}!</div><div class="pjp">${call()}${it.done.cheer.jp}</div>${S.streak>=2?`<div class="combo">🔥 ${S.streak}れんぞく せいかい！</div>`:''}${ans}${nx}</div>`;
+  return `<div class="panel fbk"><div style="font-size:44px">🌷</div><div class="pjp">だいじょうぶ！ これが「${esc(cap(w.en))}」だよ</div>${ans}${nx}</div>`;
+}
+function vItem(){
+  const c=S.cur,it=S.it,w=WMAP[c.en],W=esc(cap(w.en)),jp=S.jp?`<div class="jp">${w.jp}</div>`:'';
+  switch(c.t){
+  case'intro':
+    return `<div class="panel"><div class="pic">${w.emoji}</div><div class="word">${W}</div>${jp}
+    ${it.phase?`<div class="mimic"><span class="wiggle">🐱</span> まねして いってみよう！<b>「${W}!」</b><span class="mic">🎤</span></div>`:`<div class="listen">👂 よく きいてね</div>`}
+    <div class="row2"><button class="pill purple" data-a="replay">🔊 もういちど</button><button class="pill lilac" data-a="replaySlow">🐢 ゆっくり</button></div></div>
+    ${it.phase?`<button class="pill pink wide" data-a="said">✅ いえたよ！</button>`:''}`;
+  case'A':
+    return `<div class="panel"><div class="q">👂 きいて えらぼう！</div><div class="row2"><button class="pill purple" data-a="replay">🔊 もういちど</button><button class="pill lilac" data-a="replaySlow">🐢 ゆっくり</button></div></div>
+    <div class="grid">${c.opts.map(o=>{let k='';if(it.done){if(o.en===c.en)k='ok';else if(o.en===it.done.picked)k='ng'}
+      return `<button class="opt ${k}" data-a="pick" data-en="${esc(o.en)}" ${it.done?'disabled':''}><span>${o.emoji}</span>${S.jp?o.jp:''}</button>`}).join('')}</div>${vFb()}`;
+  case'B':
+    return `<div class="panel"><div class="q">🔊 えいごで なんて いう？</div><div class="pic sm">${w.emoji}</div>${jp}<div class="note">おとを きいてから「これ！」を おしてね</div></div>
+    <div class="bopts">${c.opts.map((o,i)=>{let k='';if(it.done){if(o.en===c.en)k='ok';else if(i===it.bsel)k='ng'}const heard=it.heard.includes(i);
+      return `<div class="brow ${k}"><button class="bplay" data-a="bplay" data-i="${i}">🔊 ${['①','②','③','④'][i]}${it.done?' '+esc(cap(o.en)):''}</button><button class="bsel" data-a="bsel" data-i="${i}" ${heard&&!it.done?'':'disabled'}>これ！</button></div>`}).join('')}</div>${vFb()}`;
+  case'C':
+    return `<div class="panel"><div class="q">🗣️ えいごで いってみよう！</div><div class="pic">${w.emoji}</div>${jp}
+    ${it.phase?`<div class="word">${W}</div><div class="mimic"><span class="wiggle">🐱</span> もういちど まねしてみよう！<span class="mic">🎤</span></div><button class="pill purple" data-a="replay">🔊 もういちど</button>`
+      :`<div class="mic big2">🎤</div><div class="note">いえたら こたえを きいてみよう（わからなくても だいじょうぶ）</div><button class="pill purple" data-a="cans">🔊 こたえを きく</button>`}</div>
+    ${it.phase?`<button class="pill pink wide" data-a="said">✅ いえたよ！</button>`:''}`;
+  case'house':{
+    const ani=w.cat==='animals',box=ani?'🏠':'🧺';
+    return `<div class="panel"><div class="q">${ani?'🏠 おうちに かえそう！':'🧺 かごに いれよう！'}</div><div class="note">よばれた こを ゆびで はこんでね（タッチでも OK）</div><button class="pill purple" data-a="replay">🔊 もういちど</button></div>
+    <div id="house" class="house ${it.solved?'got':''}">${box}${it.solved?`<span class="in hop">${w.emoji}</span>`:''}</div>
+    <div class="drow">${c.opts.map(o=>`<div class="drag ${it.solved&&o.en===c.en?'gone':''} ${it.shake===o.en?'shake':''}" data-drag="${esc(o.en)}">${o.emoji}</div>`).join('')}</div>${vFb()}`;}
+  case'hide':
+    return `<div class="panel"><div class="q">🌳 どこに かくれてるかな？</div><button class="pill purple" data-a="replay">🔊 もういちど</button></div>
+    <div class="grid">${c.opts.map(o=>{const show=it.rev===o.en||(it.done&&o.en===c.en);
+      return `<button class="bush ${show?(o.en===c.en?'ok':'ng'):''}" data-a="bush" data-en="${esc(o.en)}" ${it.done?'disabled':''}><span class="${show?'spin':''}">${show?o.emoji:'🌳'}</span></button>`}).join('')}</div>${vFb()}`;
+  }
+  return '';
+}
+function vLesson(){
+  const L=S.L,done=L.reward?6:L.between?L.step:L.step-1;
+  let h=`<div class="lhead"><button class="back" data-a="home">← やめる</button>${L.extra?'<b>🍪 おかわり</b>':''}${starRow(Math.max(0,done))}</div>`;
+  if(L.reward){
+    const ws=L.words.map(e=>WMAP[e]);
+    return h+`<div class="panel"><div class="big"><span class="hop">${L.extra?'😸':'🎉🐱🎉'}</span></div><h1>${L.extra?'おかわり クリア！':call()+'きょうも がんばったね！'}</h1>
+    <div class="temo">${ws.map(w=>w.emoji).join(' ')}</div><div class="tsub">${ws.map(w=>esc(cap(w.en))).join('・')}</div>
+    ${L.sticker?'<div class="pjp">🎀 シールを ゲット！</div>':''}
+    <button class="pill pink wide" data-a="stickers">🎀 シールちょうを みる</button><button class="pill lilac wide" data-a="home">🏠 ホームへ</button></div>`;
+  }
+  if(L.between){
+    const nx=STEPS[L.step+1];
+    return h+`<div class="panel"><div class="big"><span class="hop">⭐</span></div><h1>${STEPS[L.step].name} できた！</h1><div class="tsub">つぎは ${nx.icon} ${nx.name}</div><button class="pill pink wide" data-a="contStep">つぎへ ▶</button></div>`;
+  }
+  return h+`<div class="steptitle">${STEPS[L.step].icon} ${STEPS[L.step].name}<small>${L.i+1} / ${L.queue.length}</small></div>`+vItem();
+}
+function vGames(){
+  const n=introPool().length;
+  let h=`<h2>🎮 えいごゲーム</h2><p class="note">「きょうの えいご」で であった ことばだけが でてくるよ（いま ${n}こ）</p>`;
+  if(!n)return h+`<div class="panel"><div class="big">🌱</div><div class="pjp">まずは 🌟 きょうの えいご で ことばと であおう！</div><button class="pill pink wide" data-a="startLesson">▶ きょうの えいご</button></div>`;
+  return h+GAMES.map(g=>`<button class="gcard" data-a="game" data-g="${g.t}" ${n<g.min?'disabled':''}><span class="ci">${g.icon}</span><span><b>${g.name}</b><small>${n<g.min?'ことばを もっと おぼえたら あそべるよ':g.sub}</small></span></button>`).join('');
+}
+function vGame(){
+  const G=S.G,g=GAMES.find(x=>x.t===G.type);
+  const h=`<div class="lhead"><button class="back" data-a="games">← もどる</button><b>${g.icon} ${g.name}</b><span>${Math.min(G.i+1,G.items.length)} / ${G.items.length}</span></div>`;
+  if(G.over){const all=G.score===G.items.length;
+    return h+`<div class="panel"><div class="big"><span class="hop">${G.type==='C'?'😸':all?'👑🐱👑':'🎉😺🎉'}</span></div><h1>${call()}${G.type==='C'?'いっぱい いえたね！':all?'ぜんぶ せいかい！':'よく がんばったね！'}</h1>
+    ${G.type==='C'?'':`<div class="tsub">${G.items.length}もん ちゅう ${G.score}もん せいかい！</div>`}
+    <button class="pill pink wide" data-a="game" data-g="${G.type}">もういっかい 🔄</button><button class="pill lilac wide" data-a="games">ほかの ゲーム</button></div>`}
+  return h+`<div class="bar"><div style="width:${G.i/G.items.length*100}%"></div></div>`+vItem();
+}
+const badge=en=>{const s=S.p.w[en];return !s?'<span class="badge b0">🫧 まだ</span>':s.known?'<span class="badge b2">⭐ おぼえた</span>':'<span class="badge b1">🌱 れんしゅうちゅう</span>'};
+const level=en=>{const a=S.p.w[en];return !a?0:a.known?3:(a.okDays||0)>=2&&a.streak>=2?2:1};
+const levelText=en=>['🔒 まだ','🌱 れんしゅう中','🌼 もうすこし','🌟 おぼえた'][level(en)];
+function vWords(){
+ const all=WORDS.filter(w=>S.p.w[w.en]),filter=S.wordFilter||'all';
+ const shown=all.filter(w=>filter==='all'||(filter==='known'?level(w.en)===3:level(w.en)<3));
+ return `<h2>📚 ことばずかん</h2><div class="panel"><p>がくしゅうした ${all.length}こ　🌟 おぼえた ${all.filter(w=>level(w.en)===3).length}こ</p><div class="seg"><button data-a="wordFilter" data-v="all">すべて</button><button data-a="wordFilter" data-v="known">おぼえた</button><button data-a="wordFilter" data-v="practice">れんしゅう中</button></div><div class="word-grid">${shown.map(w=>`<button class="word-card" data-a="say" data-en="${esc(w.en)}"><span style="font-size:44px">${w.emoji}</span><b>${esc(w.en)}</b><small>${levelText(w.en)}${S.p.w[w.en].due<=today()?' ・おさらいしよう':''}</small><span>🔊 きく</span></button>`).join('')||'まだ ことばが ありません'}</div></div><button class="btn" data-a="books">📖 カテゴリべつに みる</button>`;
+}
+function vBooks(){
+  return `<h2>📖 えいごずかん</h2><p class="note">すきな ことばを えらんで きいてみよう</p><div class="grid">${cats().map(c=>{
+    const k=c.words.filter(x=>S.p.w[x[0]]).length,kn=c.words.filter(x=>(S.p.w[x[0]]||{}).known).length;
+    return `<button class="card" style="background:${c.color}" data-a="book" data-id="${c.id}"><span class="ci">${c.icon}</span><b>${c.name}</b><small>🌱 ${k}　⭐ ${kn}　/ ${c.words.length}</small></button>`}).join('')}</div>`;
+}
+function vBook(){
+  const c=S.cat,x=c.words[S.idx],en=x[0],last=S.idx===c.words.length-1;
+  return `<h2>${c.icon} ${c.name}</h2><div class="panel"><div class="cnt">${S.idx+1} / ${c.words.length}　${badge(en)}</div><div class="pic">${x[2]}</div><div class="word">${esc(cap(en))}</div>${S.jp?`<div class="jp">${x[1]}</div>`:''}
+  <div class="row2"><button class="pill pink" data-a="say" data-en="${esc(en)}">🔊 きく</button><button class="pill lilac" data-a="slow" data-en="${esc(en)}">🐢 ゆっくり</button></div><div class="note">きこえたら まねして いってみよう 🎤</div></div>
+  <div class="row"><button style="background:#fff" data-a="zprev" ${S.idx?'':'disabled'}>◀ まえ</button><button class="purple" data-a="${last?'books':'znext'}">${last?'おしまい ✅':'つぎ ▶'}</button></div>`;
+}
+function shownName(x){return x.name}
+function shownPicture(x){return stPicture(displaySticker(x))}
+function stGrid(list){return `<div class="grid3">${list.map(s=>{const g=S.p.stickers.includes(s.id);return `<div class="sticker ${g?'':'off'}"><span>${g?shownPicture(s):'❔'}</span>${g?esc(shownName(s)):'おたのしみ'}</div>`}).join('')}</div>`}
+function vStickers(){
+ const page=Math.max(0,S.stPage||0),max=Math.ceil(dailyCount()/30);
+ const tabs=`<div class="seg"><button data-a="stType" data-v="daily" class="${S.stType!=='special'?'on':''}">📅 まいにち</button><button data-a="stType" data-v="special" class="${S.stType==='special'?'on':''}">🏅 とくべつ</button></div>`;
+ if(S.stType==='special')return `<h2>🎀 シールちょう</h2>${tabs}${stGrid(allStickers().filter(s=>!s.daily))}`;
+ // 子どもには現在集めているページまで（先行準備分は見せない）
+ const visible=Math.floor(Math.max(0,(S.p.lessons||0)-1)/30)+1;
+ const cur=Math.min(page,visible-1);S.stPage=cur;
+ return `<h2>🎀 シールちょう</h2>${tabs}<h3>📅 まいにち（${cur+1}ページ）</h3>${stGrid(allStickers().filter(s=>s.daily).slice(cur*30,cur*30+30))}
+ <div class="row" style="margin-top:14px"><button class="lilac" data-a="stPrev" ${cur===0?'disabled':''}>◀ まえ</button><button class="purple" data-a="stNext" ${cur>=visible-1?'disabled':''}>つぎ ▶</button></div>`;
+}
+function vSettings(){
+  const ev=enVoices(),v=pickVoice();
+  return `<div class="box"><h2>⚙️ せってい v${APP_VERSION}</h2>
+  <div class="sub"><b class="sh">👧 なまえ</b><p class="note">「〇〇の えいごランド」「〇〇ちゃん、」と表示されます。この端末にだけ保存され、Netlifyには送信されません。</p>
+  <input id="name" type="text" maxlength="8" placeholder="なまえ（8文字まで）" value="${esc(S.cfg.name)}">
+  <div class="seg">${SUFFIXES.map(x=>`<button data-a="suffix" data-v="${x}" class="${S.cfg.suffix===x?'on':''}">${x||'なし'}</button>`).join('')}</div></div>
+  <div class="sub"><b class="sh">📚 がくしゅう</b><p class="note">ステップを開くと、その範囲の単語が「きょうの えいご」で少しずつ紹介されます。一度に全部は出題しません。</p>
+  ${STAGES.map(st=>{const n=WORDS.filter(w=>w.stage<=st.n).length;return `<button class="stage ${S.cfg.stage===st.n?'on':''}" data-a="stage" data-i="${st.n}"><b>${S.cfg.stage>=st.n?'🔓':'🔒'} ${st.name}（${n}語）</b><small>${st.desc}</small></button>`}).join('')}
+  <p class="lab">1日に 紹介する あたらしい ことば</p><div class="seg">${[1,2,3].map(n=>`<button data-a="newCount" data-i="${n}" class="${(S.cfg.newCount||1)===n?'on':''}">${n}こ</button>`).join('')}</div>
+  <button class="btn" data-a="record">📊 がくしゅうの きろく</button></div>
+  <div class="sub"><b class="sh">🎀 シールちょう</b><p class="note">シール画像を変更できます。</p><button class="btn" data-a="stickerEdit">🖼️ シールちょうを編集</button></div>
+  <div class="sub"><b class="sh">💾 バックアップ（シール帳＋学習記録）</b><p class="note">端末の引っ越しや移行には「まとめて」を使います。シール帳（画像・絵文字・入れ替え・獲得状況）、学習記録（単語の習得状況・完了回数・学習日など）、学習ステップを1つのJSONファイルに保存します。名前と音声設定は含みません。</p><button class="btn" data-a="fullExport">📤 まとめて エクスポート（おすすめ）</button><button class="btn" style="background:#f3e8ff;color:#7e22ce" data-a="stExport">🎀 シール帳だけ エクスポート</button><label class="btn" style="cursor:pointer;background:#ede9fe;color:#6d28d9">📥 インポート<input id="st-import-file" type="file" accept=".json,application/json" hidden></label><p class="note">インポートは現在のデータを上書きします。読み込む前に、いまのデータをエクスポートしておくと安心です。シール帳だけのファイルを読み込んだ場合、学習記録は変わりません。</p></div>
+    <div class="sub"><b class="sh">🔊 英語音声</b><p class="note">ネットにつながった状態で押すと、音声を端末に読み込み、オフラインでも再生できるようになります。</p>
+  <b>${S.shared===null?'未確認':`前回：${S.shared} / ${ALL_KEYS.length}件（${S.audioCheckedAt?new Date(S.audioCheckedAt).toLocaleString('ja-JP'):'日時不明'}）`}</b><button class="btn" data-a="check">🔍 音声をチェック（オフライン準備）</button>
+  <p class="lab">音声ファイルがない場合に使う英語の声</p>
+  <select id="voice"><option value="auto">英語（米国）を優先</option>${ev.map(x=>`<option value="${esc(x.voiceURI)}" ${x.voiceURI===S.voiceURI?'selected':''}>${esc(x.name)} / ${esc(x.lang)}</option>`).join('')}</select>
+  <p class="note">使用中：${v?esc(v.name+' / '+v.lang):'英語音声が見つかりません'}</p>
+  <div class="row"><button class="lilac" data-a="say" data-en="cat">🔊 cat</button><button class="lilac" data-a="slow" data-en="cat">🐢 ゆっくり</button></div></div>
+  ${S.status?`<div class="status">${esc(S.status)}</div>`:''}
+  <label class="chk">えや ずかんに にほんごを ひょうじ<input id="jp" type="checkbox" ${S.jp?'checked':''}></label>
+  <button class="danger" data-a="reset">↺ 学習記録をリセット（シールも消えます）</button></div>`;
+}
+function vRecord(){
+  const p=S.p,ws=enabledWords(),intro=ws.filter(w=>p.w[w.en]),known=intro.filter(w=>p.w[w.en].known);
+  const weak=intro.filter(w=>p.w[w.en].wrong>0&&p.w[w.en].wrong>=p.w[w.en].right).sort((a,b)=>p.w[b.en].wrong-p.w[a.en].wrong).slice(0,5);
+  const due=intro.filter(w=>p.w[w.en].due<=today()).length,rest=ws.filter(w=>!p.w[w.en]);
+  const rec=due?`おさらいが必要な ことばが ${due}こ あります（きょうの えいご・ゲームで自動的に出題）`:rest.length?`つぎは「${CATMAP[rest[0].cat].name}」の ことばを紹介します`:'このステップの ことばは すべて紹介済みです。ステップを開くと新しい ことばが増えます';
+  return `<h2>📊 がくしゅうの きろく</h2><div class="box" style="line-height:2">
+  学習した日数：<b>${p.days.length}日</b><br>きょうの えいご 完了：<b>${p.lessons||0}回</b><br>
+  紹介した ことば：<b>${intro.length} / ${ws.length}</b><br>⭐ おぼえた（目安）：<b>${known.length}</b><br>🌱 れんしゅうちゅう：<b>${intro.length-known.length}</b><br>
+  にがてな ことば：<b>${weak.length?weak.map(w=>w.emoji+esc(w.en)).join('、'):'なし'}</b><br>
+  問題の正答率：<b>${p.quizTotal?Math.round(p.quizCorrect/p.quizTotal*100)+'%':'未実施'}</b></div>
+  <div class="status">💡 ${rec}</div>
+  ${cats().map(c=>{const a=c.words.filter(x=>p.w[x[0]]).length,k=c.words.filter(x=>(p.w[x[0]]||{}).known).length;return `<div class="stat">${c.icon} ${c.name}：紹介 ${a} ／ おぼえた ${k} ／ 全 ${c.words.length}</div>`}).join('')}
+  <p class="note">※「おぼえた」は、3回続けて正解し、かつ2日以上で正解した単語の目安です。習得を保証するものではありません。まちがえると「れんしゅうちゅう」に戻ります。学習記録はこの端末にだけ保存されます。</p>`;
+}
+function vStEdit(){
+ const page=Math.max(0,S.editPage||0),max=Math.ceil(dailyCount()/30),special=S.editType==='special';
+ const list=special?allStickers().filter(s=>!s.daily):allStickers().filter(s=>s.daily).slice(page*30,page*30+30);
+ return `<h2>🖼️ シールちょうの編集</h2><p class="note">画像設定はこの端末にだけ保存します。Netlifyには送信しません。獲得済みのシールの位置は変わらず、表示する画像だけを入れ替えます。</p>
+ <div class="seg"><button class="${!special?'on':''}" data-a="editType" data-v="daily">📅 まいにち</button><button class="${special?'on':''}" data-a="editType" data-v="special">🏅 とくべつ</button></div>
+ ${special?'':`<div class="row" style="margin-top:12px"><button class="lilac" data-a="editPrev" ${page===0?'disabled':''}>◀ まえ</button><span style="align-self:center;font-weight:700">${page+1} / ${max}</span><button class="purple" data-a="editNext" ${page>=max-1?'disabled':''}>つぎ ▶</button></div><p class="note">${page*30+1}～${page*30+30}回目を編集できます（先行準備分を含む）。</p>`}
+ <div class="sub" style="margin-top:12px"><b>📷 このページに一括登録</b><p class="note">未設定の位置から順番に割り当てます。画像の並び順は登録後に変更できます。</p><label class="btn" style="cursor:pointer">複数画像を選択<input type="file" class="st-bulk" accept="image/*" multiple hidden></label></div>
+ <button class="btn" style="background:#fce7f3;color:#831843" data-a="stPageReset">↺ このページを一括初期化</button>
+ <p class="note">🔁 画像入れ替え：移動したいシールの「入れ替える」を押して、交換先の「ここへ」を押してください。</p>
+ ${S.swapFrom?`<div class="status">移動元を選択中：${esc(S.swapFrom)}。交換先の「ここへ」を押してください。 <button data-a="swapCancel">キャンセル</button></div>`:''}
+ ${S.status?`<div class="status">${esc(S.status)}</div>`:''}
+ <div class="grid3">${list.map(x=>{const item=displaySticker(x);return `<div class="editcard"><div class="eprev">${stPicture(item)}</div>
+ <small>位置：${x.daily?x.id.slice(3)+'回目':esc(x.name)}</small><div style="font-weight:bold;color:#6d28d9">${esc(x.name)}</div>
+ <label>🖼️ がぞう<input type="file" class="st-file" data-id="${item.id}" accept="image/*" hidden></label>
+ <button data-a="emojiOpen" data-id="${item.id}">😀 絵文字から選ぶ</button>
+ <button data-a="${S.swapFrom?'swapTo':'swapFrom'}" data-id="${x.id}">${S.swapFrom?'ここへ':'🔁 入れ替える'}</button>
+ <button data-a="stReset" data-id="${item.id}">もとに もどす</button><small>条件：${esc(stickerCondition(x))}</small></div>`}).join('')}</div>`;
+}
+function view(){
+  const sc=S.screen;let h='';
+  if(sc!=='lesson'&&sc!=='game'){
+    h+=`<header><button class="logo" data-a="home">🐱 ${esc(appName())}</button><button class="round" data-a="settings" aria-label="せってい">⚙️</button></header>`;
+    if(sc!=='home'){const b=(sc==='record'||sc==='stickerEdit')?['toSettings','← せっていへ']:sc==='book'?['books','← もどる']:['home','← ホームへ'];h+=`<button class="back" data-a="${b[0]}">${b[1]}</button>`}
+  }
+  h+=({home:vHome,lesson:vLesson,games:vGames,game:vGame,books:vBooks,words:vWords,book:vBook,stickers:vStickers,settings:vSettings,record:vRecord,stickerEdit:vStEdit}[sc]||vHome)();
+  if(S.emojiTarget)h+=vEmojiPicker();
+  if(S.award)h+=`<div class="modal"><div class="panel"><div class="big">${shownPicture(S.award)}</div><h2 style="margin-top:8px">シール ゲット！</h2><div>${esc(shownName(S.award))}</div><button class="pill pink" data-a="closeAward" style="margin-top:18px">やったー！</button></div></div>`;
+  return h;
+}
+/* Fluent Emoji: builder-generated emoji-pack.js. Missing assets fall back to native emoji. */
+const FLUENT_SVGS=(window.EMOJI_PACK&&window.EMOJI_PACK.svgs)||{};
+const fluentURLs=Object.create(null);
+const graphemes=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ja',{granularity:'grapheme'}):null;
+function emojiKey(g){
+  const cps=Array.from(g).map(c=>c.codePointAt(0));
+  const raw=cps.map(n=>n.toString(16)).join('-');
+  const bare=cps.filter(n=>n!==0xfe0f&&n!==0xfe0e).map(n=>n.toString(16)).join('-');
+  return FLUENT_SVGS[raw]?raw:FLUENT_SVGS[bare]?bare:null;
+}
+function fluentURL(g){
+  const key=emojiKey(g);if(!key)return null;
+  if(!fluentURLs[key])fluentURLs[key]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(FLUENT_SVGS[key]);
+  return fluentURLs[key];
+}
+function fluentHTML(text){
+  const parts=graphemes?Array.from(graphemes.segment(text),x=>x.segment):Array.from(text);
+  return parts.map(g=>{const url=fluentURL(g);return url?`<img class="fluent-emoji" src="${url}" alt="${g}" draggable="false">`:g.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}).join('');
+}
+function applyFluent(root){
+  if(!root||!Object.keys(FLUENT_SVGS).length)return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const nodes=[];while(walker.nextNode()){
+    const n=walker.currentNode,p=n.parentElement;
+    if(p&&!p.closest('script,style,textarea,input,select,option,svg')&&n.nodeValue&&Array.from(n.nodeValue).some(c=>c.codePointAt(0)>0x2000))nodes.push(n);
+  }
+  for(const n of nodes){
+    const text=n.nodeValue,parts=graphemes?Array.from(graphemes.segment(text),x=>x.segment):Array.from(text);
+    if(!parts.some(g=>fluentURL(g)))continue;
+    const frag=document.createDocumentFragment();
+    for(const g of parts){const url=fluentURL(g);if(url){const img=document.createElement('img');img.className='fluent-emoji';img.src=url;img.alt=g;img.draggable=false;frag.appendChild(img)}else frag.appendChild(document.createTextNode(g))}
+    n.replaceWith(frag);
+  }
+}
+const SESSION_KEY=SK.session;let activeDate=today();
+function saveSession(){try{if(S.screen==='lesson'&&S.L&&!S.L.reward)LS.set(SESSION_KEY,JSON.stringify({date:today(),L:S.L,it:S.it,cur:S.cur,streak:S.streak}));else LS.remove(SESSION_KEY)}catch(e){}}
+function restoreSession(){try{const v=JSON.parse(lsRead(SESSION_KEY)||'null');if(!v||v.date!==today()||!v.L||!v.cur||!v.it||S.p.today?.done)return;if(!v.L.queue?.[v.L.i])return;S.L=v.L;S.cur=v.cur;S.it=v.it;S.it.busy=false;S.streak=v.streak||0;S.screen='lesson'}catch(e){}}
+function checkDateChange(){const d=today();if(d===activeDate)return;activeDate=d;stop();S.L=null;S.G=null;S.it=null;S.cur=null;S.award=null;LS.remove(SESSION_KEY);ensureToday();S.screen='home';render()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkDateChange();else saveSession()});window.addEventListener('focus',checkDateChange);window.addEventListener('pageshow',checkDateChange);window.addEventListener('pagehide',saveSession);setInterval(checkDateChange,30000);
+function render(){checkAward();$('app').innerHTML=view();applyFluent($('app'));saveSession()}
+
+/* ===== 操作 ===== */
+const ACT={
+  home:()=>go('home'),
+  settings:()=>{if(S.screen==='settings'||parentGate())go('settings')},
+  toSettings:()=>go('settings'),games:()=>go('games'),books:()=>go('books'),words:()=>go('words'),wordFilter:b=>{S.wordFilter=b.dataset.v;render()},stickers:()=>go('stickers'),
+  record:()=>go('record'),stickerEdit:()=>go('stickerEdit'),
+  startLesson:()=>startLesson(),
+  replay:()=>speak(S.cur.en),replaySlow:()=>speak(S.cur.en,true),
+  said:()=>next(),next:()=>next(),
+  pick:b=>pickA(b.dataset.en),bplay:b=>bPlay(+b.dataset.i),bsel:b=>bSel(+b.dataset.i),bush:b=>bush(b.dataset.en),
+  cans:()=>{S.it.phase=1;render();speak(S.cur.en)},
+  contStep:()=>buildStep(S.L.step+1),
+  game:b=>startGame(b.dataset.g),
+  book:b=>{S.cat=CATMAP[b.dataset.id];S.idx=0;go('book')},
+  say:b=>speak(b.dataset.en),slow:b=>speak(b.dataset.en,true),
+  zprev:()=>{stop();S.idx--;render()},znext:()=>{stop();S.idx++;render()},
+  seeNew:()=>{S.cfg.newStage=false;saveCfg();render()},
+  suffix:b=>{S.cfg.suffix=b.dataset.v;saveCfg();render()},
+  stage:b=>setStage(+b.dataset.i),
+  newCount:b=>{S.cfg.newCount=+b.dataset.i;saveCfg();S.status='1日に紹介する ことばの数を変更しました（まだ始めていない日の予定から反映）';render()},
+  check:()=>checkShared(),
+  reset:()=>{if(confirm('学習記録とシールをすべて消しますか？（名前・ステップ・シールの編集内容は残ります）')){S.p=clone(INIT);saveQuiet();go('home')}},
+  stReset:b=>stReset(b.dataset.id),
+  stExport:()=>exportStickers(),
+  fullExport:()=>exportAll(),
+  stPageReset:()=>resetStickerPage(),
+  emojiOpen:b=>{S.emojiTarget=b.dataset.id;render()},
+  emojiGroup:b=>{S.emojiGroup=b.dataset.v;render()},
+  emojiPick:b=>setStickerEmoji(b.dataset.v),
+  emojiClose:()=>{S.emojiTarget=null;render()},
+  stType:b=>{S.stType=b.dataset.v;S.stPage=0;render()},
+  stPrev:()=>{S.stPage=Math.max(0,(S.stPage||0)-1);render()},
+  stNext:()=>{S.stPage=(S.stPage||0)+1;render()},
+  editType:b=>{S.editType=b.dataset.v;S.editPage=0;S.swapFrom=null;render()},
+  editPrev:()=>{S.editPage=Math.max(0,(S.editPage||0)-1);S.swapFrom=null;render()},
+  editNext:()=>{S.editPage=Math.min(Math.ceil(dailyCount()/30)-1,(S.editPage||0)+1);S.swapFrom=null;render()},
+  swapFrom:b=>{S.swapFrom=b.dataset.id;render()},
+  swapTo:b=>swapSticker(S.swapFrom,b.dataset.id),
+  swapCancel:()=>{S.swapFrom=null;render()},
+  closeAward:()=>{S.award=null;render()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=ACT[b.dataset.a];if(f)f(b)});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='st-import-file'){const f=t.files&&t.files[0];t.value='';importBackup(f);return}
+  if(t.classList.contains('st-bulk')){const files=Array.from(t.files||[]);t.value='';stBulk(files);return}
+  if(t.classList.contains('st-file')){const f=t.files&&t.files[0];if(f)stUpload(t.dataset.id,f);t.value='';return}
+  
+  if(t.id==='name'){S.cfg.name=t.value.trim().slice(0,8);saveCfg();render()}
+  if(t.id==='voice'){S.voiceURI=t.value;LS.set(SK.voice,S.voiceURI);render()}
+  if(t.id==='jp'){S.jp=t.checked;LS.set(SK.jp,S.jp?'1':'0')}
+});
+/* ドラッグ（おうちに かえそう）：指で運ぶ／タップでも選べる */
+let drag=null;
+document.addEventListener('pointerdown',e=>{
+  const el=e.target.closest&&e.target.closest('[data-drag]');if(!el||!S.it||S.it.done||S.it.busy)return;
+  drag={el,en:el.dataset.drag,x:e.clientX,y:e.clientY,moved:false};
+  try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('dragging');
+});
+document.addEventListener('pointermove',e=>{
+  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.abs(dx)+Math.abs(dy)>8)drag.moved=true;drag.el.style.transform=`translate(${dx}px,${dy}px) scale(1.15)`;
+});
+function endDrag(e,cancel){
+  if(!drag)return;const d=drag;drag=null;d.el.classList.remove('dragging');d.el.style.transform='';
+  if(cancel)return;
+  let hit=!d.moved;const h=$('house');
+  if(d.moved&&h){const r=h.getBoundingClientRect(),m=30;hit=e.clientX>=r.left-m&&e.clientX<=r.right+m&&e.clientY>=r.top-m&&e.clientY<=r.bottom+m}
+  if(hit)dropItem(d.en);
+}
+document.addEventListener('pointerup',e=>endDrag(e,false));
+document.addEventListener('pointercancel',e=>endDrag(e,true));
+
+if(typeof speechSynthesis!=='undefined'){const r=()=>{voices=speechSynthesis.getVoices();if(S.screen==='settings')render()};r();speechSynthesis.onvoiceschanged=r;setTimeout(r,600)}
+document.title=appName();
+restoreSession();render();
+stLoad();
+if('serviceWorker'in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{})}
+</script>
+</body>
+</html>
