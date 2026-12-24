@@ -1,11 +1,11 @@
-/* えいごランド Service Worker（v2.10.3）
+/* えいごランド Service Worker（v2.11.0）
    GitHub Pages の Organization 配下では、同じオリジンの別アプリと Cache Storage を共有する。
    そのため、このアプリのキャッシュ名はすべて "eigoland-" で始める。
    ・eigoland-app-<版>  : アプリ本体（版を上げるたびに名前が変わる）
    ・eigoland-audio-v1  : 英単語の音声（アプリを更新しても残す）
    削除するのは「eigoland-app-」で始まる古いキャッシュと、このアプリの旧名「eigo-land-app-」だけ。
    ほかのアプリのキャッシュと、音声キャッシュは削除しない。 */
-const APP_CACHE = 'eigoland-app-v2.10.3';
+const APP_CACHE = 'eigoland-app-v2.11.0';
 const AUDIO_CACHE = 'eigoland-audio-v1';
 const APP_PREFIX = 'eigoland-app-';
 const LEGACY_PREFIX = 'eigo-land-app-'; // v2.9.0 までのキャッシュ名（このアプリ専用）

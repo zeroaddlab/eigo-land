@@ -78,13 +78,6 @@ h3{color:#7e22ce;font-size:17px;margin:20px 0 6px}
 .brow{display:flex;gap:10px;background:rgba(255,255,255,.9);border-radius:20px;padding:8px;border:4px solid transparent}
 .bplay{flex:1;background:#ede9fe;color:#6d28d9;border-radius:16px;padding:14px;font-weight:900;font-size:19px;text-align:left}
 .bsel{background:#f472b6;color:#fff;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px}
-.house{margin:6px auto 14px;width:170px;height:150px;border-radius:30px;background:rgba(255,255,255,.7);border:4px dashed #c084fc;display:flex;align-items:center;justify-content:center;font-size:90px;position:relative}
-.house.got{border-color:#4ade80;background:#f0fdf4}
-.house .in{position:absolute;right:-6px;bottom:-6px;font-size:56px}
-.drow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.drag{font-size:62px;width:96px;height:96px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:24px;box-shadow:0 4px 10px rgba(0,0,0,.08);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}
-.drag.dragging{z-index:20;box-shadow:0 12px 24px rgba(0,0,0,.18);transition:none}
-.drag.gone{visibility:hidden}
 .shake{animation:shake .4s ease 2}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .bush{background:#dcfce7;border-radius:26px;padding:12px;border:4px solid transparent;font-size:70px;min-height:120px}
@@ -158,6 +151,12 @@ select,input[type=text]{width:100%;padding:12px;border-radius:12px;border:1px so
 .sticker.special-sticker > .special-art > .stimg {margin:0 auto}
 /* v2.10.2: シール獲得のポップアップで、アップロード画像を中央に表示する（編集画面用の .stimg{margin:0} を打ち消す） */
 .modal .big .stimg {margin:0 auto}
+/* v2.10.4: 似ている単語のお知らせ */
+.simhint{margin:12px auto 0;background:#fffbeb;border:2px dashed #fbbf24;border-radius:16px;padding:10px 12px;font-size:14px;font-weight:700;line-height:1.6;color:#92400e;max-width:420px}
+.simhint b{color:#7e22ce}
+/* v2.11.0: やってみよう */
+.dohow{margin:12px auto 0;background:#ecfeff;border-radius:16px;padding:10px 12px;font-size:16px;font-weight:700;color:#0e7490;max-width:420px}
+.word-card .simmini{font-size:11px;color:#b45309;font-weight:700}
 </style>
 </head>
 <body>
@@ -166,7 +165,7 @@ select,input[type=text]{width:100%;padding:12px;border-radius:12px;border:1px so
 <script src="emoji-pack.js"></script>
 <script>
 "use strict";
-/* ===== えいごランド v2.10.3 =====
+/* ===== えいごランド v2.11.0 =====
    きょうのえいご（6ステップ）：①あたらしいことば（聞いてまねする）②きいてあそぼう（英語→絵）
    ③ミニゲーム ④おさらい（絵→英語音声・英語→絵）⑤いってみよう（絵→自分で言う）⑥ごほうび
    単語データは words.js（CATS / WORDS / STAGES / PRAISE / COMBO_PRAISE / ALL_KEYS / fileOf） */
@@ -193,8 +192,8 @@ const STEPS=[null,
 const GAMES=[
  {t:'A',icon:'👂',name:'きいて タッチ',sub:'えいごを きいて えを えらぼう',min:2},
  {t:'B',icon:'🔊',name:'えいごを さがそう',sub:'えを みて えいごの おとを えらぼう',min:2},
- {t:'house',icon:'🏠',name:'おうちに かえそう',sub:'よばれた こを ゆびで はこぼう',min:2},
- {t:'C',icon:'🗣️',name:'いってみよう',sub:'えを みて えいごで いおう',min:1}];
+ {t:'C',icon:'🗣️',name:'いってみよう',sub:'えを みて えいごで いおう',min:1},
+ {t:'D',icon:'🤸',name:'やってみよう',sub:'えいごを きいて からだを うごかそう',min:1,only:'actions'}];
 const FX=[
  {type:'fall',items:['🎉','🎊','✨','⭐','💖']},
  {type:'rise',items:['🎈','🎈','💜','🩷','🩵']},
@@ -424,13 +423,15 @@ function startLesson(){
   S.L=L;S.streak=0;S.screen='lesson';
   buildStep(L.extra||L.noNew?Math.max(2,L.extra?2:t.step+1):t.step+1);
 }
+/* うごきの ことばは「やってみよう」（体を動かす）で出題する（v2.11.0） */
+const isAction=en=>!!WMAP[en]&&typeof DO_HOW!=='undefined'&&!!DO_HOW[en];
 function makeQueue(n){
   const L=S.L,W=L.words,rec=L.extra||L.noNew;let q=[];
   if(n===1)q=W.map(en=>({t:'intro',en}));
   else if(n===2)q=shuffle(W).map(en=>({t:'A',en,opts:opts(en,Math.max(2,Math.min(3,W.length)),W),rec}));
   else if(n===3){q=shuffle(W).map(en=>({t:'A',en,opts:opts(en,2,introPool()),rec:true}))}
   else if(n===4)q=shuffle([...W.map(en=>({t:'B',en,opts:opts(en,2,W),rec:true})),...L.review.map(en=>({t:'A',en,opts:opts(en,optN(en),introPool()),rec:true}))]);
-  else if(n===5)q=W.map(en=>({t:'C',en}));
+  else if(n===5)q=W.map(en=>({t:isAction(en)?'D':'C',en}));
   return q.filter(x=>!x.opts||x.opts.length>=2);
 }
 function buildStep(n){
@@ -449,7 +450,7 @@ function startItem(){
   setTimeout(()=>{
     if(S.it!==it)return;
     if(c.t==='intro')speak(c.en).then(()=>setTimeout(()=>{if(S.it===it&&!it.phase){it.phase=1;render()}},500));
-    else if(['A','house','hide'].includes(c.t))speak(c.en);
+    else if(['A','D','hide'].includes(c.t))speak(c.en);
   },350);
 }
 function next(){
@@ -500,22 +501,18 @@ function bush(en){
   miss();it.rev=en;it.busy=true;render();
   speak(en).then(()=>setTimeout(()=>{if(S.it!==it)return;it.rev=null;it.busy=false;render();speak(c.en)},400));
 }
-function dropItem(en){
-  const it=S.it,c=S.cur;if(it.done||it.busy)return;
-  if(en===c.en){it.solved=true;return good()}
-  miss();it.shake=en;it.busy=true;render();
-  speak(en).then(()=>{if(S.it!==it)return;it.shake=null;it.busy=false;render();speak(c.en)});
-}
 
 /* ---- えいごゲーム（紹介済みの ことばだけで あそぶ） ---- */
+/* ゲームで使う ことば（やってみようは うごきの ことばだけ） */
+function gamePool(g){const p=introPool();return g&&g.only?p.filter(en=>WMAP[en].cat===g.only):p}
 function startGame(type){
-  stop();const g=GAMES.find(x=>x.t===type),pool=introPool();
+  stop();const g=GAMES.find(x=>x.t===type),pool=gamePool(g);
   if(!g||pool.length<g.min){go('games');return}
   const ranked=shuffle(pool).sort((a,b)=>prio(a)-prio(b));
   const top=ranked.slice(0,Math.max(3,Math.min(6,ranked.length)));
   const targets=[];
   for(let i=0;i<5;i++){let x,k=0;do{x=pick(top)}while(targets.length&&x===targets[targets.length-1]&&top.length>1&&k++<20);targets.push(x)}
-  const mk=en=>type==='C'?{t:'C',en}:{t:type,en,rec:true,
+  const mk=en=>type==='C'||type==='D'?{t:type,en}:{t:type,en,rec:true,
     opts:opts(en,type==='B'?Math.min(3,optN(en)):type==='A'?optN(en):Math.min(4,Math.max(3,optN(en))),pool)};
   S.G={type,i:0,items:targets.map(mk).filter(x=>!x.opts||x.opts.length>=2),score:0,over:false};
   if(!S.G.items.length){go('games');return}
@@ -615,7 +612,7 @@ async function resetStickerPage(){
 }
 
 /* シール帳バックアップ: images are PNG blobs in IndexedDB, other sticker settings in localStorage. */
-const APP_VERSION='2.10.3', ST_BACKUP_FORMAT='eigo-land-stickers', ST_BACKUP_SCHEMA=1;
+const APP_VERSION='2.11.0', ST_BACKUP_FORMAT='eigo-land-stickers', ST_BACKUP_SCHEMA=1;
 const ST_MAX_BACKUP=25*1024*1024,ST_MAX_IMAGE=2*1024*1024;
 function stBackupIds(){return new Set([...allStickers().map(s=>s.id),...Array.from({length:3000},(_,i)=>'day'+(i+1))])}
 function stReadBlob(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(blob)})}
@@ -808,10 +805,16 @@ function vHome(){
   <button class="card" style="background:#fce7f3" data-a="words"><span class="ci">📚</span><b>ことばずかん</b><small>すきな ことばを きこう</small></button></div>
   <button class="card wide" style="background:#fef3c7;margin-top:12px" data-a="stickers"><span class="ci">🎀</span><b>シールちょう</b><small>あつめた シールを みよう</small></button>`;
 }
+/* 似ている単語のお知らせ（v2.10.4）。問題を解いている最中は答えのヒントになるため出さない */
+const simList=en=>((typeof SIMILAR!=='undefined'&&SIMILAR[en])||[]).map(e=>WMAP[e]).filter(Boolean);
+function simHint(en){
+  const l=simList(en);if(!l.length)return '';
+  return `<div class="simhint">💡 ${l.map(x=>`${x.emoji} <b>${esc(cap(x.en))}</b>`).join('・')} と にているよ。<br>ちがいを おうちの ひとに きいてみよう</div>`;
+}
 function vFb(){
   const it=S.it,c=S.cur;if(!it.done)return'';const w=WMAP[c.en];
   const list=S.screen==='lesson'?S.L.queue:S.G.items,i=S.screen==='lesson'?S.L.i:S.G.i,last=i===list.length-1;
-  const ans=`<div class="ans">${w.emoji} ${esc(cap(w.en))} = ${w.jp}</div><button class="link" data-a="say" data-en="${esc(w.en)}">🔊 もういちど きく</button>`;
+  const ans=`<div class="ans">${w.emoji} ${esc(cap(w.en))} = ${w.jp}</div>${simHint(w.en)}<button class="link" data-a="say" data-en="${esc(w.en)}">🔊 もういちど きく</button>`;
   const nx=`<button class="pill pink wide" data-a="next">${last?'できた！ ▶':'つぎへ ▶'}</button>`;
   if(it.done.ok)return `<div class="panel fbk"><div style="font-size:52px"><span class="${it.done.anim}">${it.done.char}</span></div><div class="praise">${esc(cap(it.done.cheer.en))}!</div><div class="pjp">${call()}${it.done.cheer.jp}</div>${S.streak>=2?`<div class="combo">🔥 ${S.streak}れんぞく せいかい！</div>`:''}${ans}${nx}</div>`;
   return `<div class="panel fbk"><div style="font-size:44px">🌷</div><div class="pjp">だいじょうぶ！ これが「${esc(cap(w.en))}」だよ</div>${ans}${nx}</div>`;
@@ -821,7 +824,7 @@ function vItem(){
   switch(c.t){
   case'intro':
     return `<div class="panel"><div class="pic">${w.emoji}</div><div class="word">${W}</div>${jp}
-    ${it.phase?`<div class="mimic"><span class="wiggle">🐱</span> まねして いってみよう！<b>「${W}!」</b><span class="mic">🎤</span></div>`:`<div class="listen">👂 よく きいてね</div>`}
+    ${it.phase?`<div class="mimic"><span class="wiggle">🐱</span> まねして いってみよう！<b>「${W}!」</b><span class="mic">🎤</span></div>`:`<div class="listen">👂 よく きいてね</div>`}${simHint(w.en)}
     <div class="row2"><button class="pill purple" data-a="replay">🔊 もういちど</button><button class="pill lilac" data-a="replaySlow">🐢 ゆっくり</button></div></div>
     ${it.phase?`<button class="pill pink wide" data-a="said">✅ いえたよ！</button>`:''}`;
   case'A':
@@ -837,11 +840,11 @@ function vItem(){
     ${it.phase?`<div class="word">${W}</div><div class="mimic"><span class="wiggle">🐱</span> もういちど まねしてみよう！<span class="mic">🎤</span></div><button class="pill purple" data-a="replay">🔊 もういちど</button>`
       :`<div class="mic big2">🎤</div><div class="note">いえたら こたえを きいてみよう（わからなくても だいじょうぶ）</div><button class="pill purple" data-a="cans">🔊 こたえを きく</button>`}</div>
     ${it.phase?`<button class="pill pink wide" data-a="said">✅ いえたよ！</button>`:''}`;
-  case'house':{
-    const ani=w.cat==='animals',box=ani?'🏠':'🧺';
-    return `<div class="panel"><div class="q">${ani?'🏠 おうちに かえそう！':'🧺 かごに いれよう！'}</div><div class="note">よばれた こを ゆびで はこんでね（タッチでも OK）</div><button class="pill purple" data-a="replay">🔊 もういちど</button></div>
-    <div id="house" class="house ${it.solved?'got':''}">${box}${it.solved?`<span class="in hop">${w.emoji}</span>`:''}</div>
-    <div class="drow">${c.opts.map(o=>`<div class="drag ${it.solved&&o.en===c.en?'gone':''} ${it.shake===o.en?'shake':''}" data-drag="${esc(o.en)}">${o.emoji}</div>`).join('')}</div>${vFb()}`;}
+  case'D':
+    return `<div class="panel"><div class="q">🤸 やってみよう！</div><div class="pic">${w.emoji}</div><div class="word">${W}!</div>${jp}
+    <div class="dohow">${esc(DO_HOW[c.en]||'まねして うごいてみよう')}</div>${it.done?'':simHint(w.en)}
+    <div class="row2"><button class="pill purple" data-a="replay">🔊 もういちど</button><button class="pill lilac" data-a="replaySlow">🐢 ゆっくり</button></div></div>
+    ${it.done?vFb():`<button class="pill pink wide" data-a="did">✅ できた！</button>`}`;
   case'hide':
     return `<div class="panel"><div class="q">🌳 どこに かくれてるかな？</div><button class="pill purple" data-a="replay">🔊 もういちど</button></div>
     <div class="grid">${c.opts.map(o=>{const show=it.rev===o.en||(it.done&&o.en===c.en);
@@ -869,14 +872,14 @@ function vGames(){
   const n=introPool().length;
   let h=`<h2>🎮 えいごゲーム</h2><p class="note">「きょうの えいご」で であった ことばだけが でてくるよ（いま ${n}こ）</p>`;
   if(!n)return h+`<div class="panel"><div class="big">🌱</div><div class="pjp">まずは 🌟 きょうの えいご で ことばと であおう！</div><button class="pill pink wide" data-a="startLesson">▶ きょうの えいご</button></div>`;
-  return h+GAMES.map(g=>`<button class="gcard" data-a="game" data-g="${g.t}" ${n<g.min?'disabled':''}><span class="ci">${g.icon}</span><span><b>${g.name}</b><small>${n<g.min?'ことばを もっと おぼえたら あそべるよ':g.sub}</small></span></button>`).join('');
+  return h+GAMES.map(g=>`<button class="gcard" data-a="game" data-g="${g.t}" ${gamePool(g).length<g.min?'disabled':''}><span class="ci">${g.icon}</span><span><b>${g.name}</b><small>${gamePool(g).length<g.min?(g.only?'うごきの ことばに であったら あそべるよ':'ことばを もっと おぼえたら あそべるよ'):g.sub}</small></span></button>`).join('');
 }
 function vGame(){
   const G=S.G,g=GAMES.find(x=>x.t===G.type);
   const h=`<div class="lhead"><button class="back" data-a="games">← もどる</button><b>${g.icon} ${g.name}</b><span>${Math.min(G.i+1,G.items.length)} / ${G.items.length}</span></div>`;
   if(G.over){const all=G.score===G.items.length;
-    return h+`<div class="panel"><div class="big"><span class="hop">${G.type==='C'?'😸':all?'👑🐱👑':'🎉😺🎉'}</span></div><h1>${call()}${G.type==='C'?'いっぱい いえたね！':all?'ぜんぶ せいかい！':'よく がんばったね！'}</h1>
-    ${G.type==='C'?'':`<div class="tsub">${G.items.length}もん ちゅう ${G.score}もん せいかい！</div>`}
+    return h+`<div class="panel"><div class="big"><span class="hop">${G.type==='C'||G.type==='D'?'😸':all?'👑🐱👑':'🎉😺🎉'}</span></div><h1>${call()}${G.type==='C'?'いっぱい いえたね！':G.type==='D'?'いっぱい うごけたね！':all?'ぜんぶ せいかい！':'よく がんばったね！'}</h1>
+    ${G.type==='C'||G.type==='D'?'':`<div class="tsub">${G.items.length}もん ちゅう ${G.score}もん せいかい！</div>`}
     <button class="pill pink wide" data-a="game" data-g="${G.type}">もういっかい 🔄</button><button class="pill lilac wide" data-a="games">ほかの ゲーム</button></div>`}
   return h+`<div class="bar"><div style="width:${G.i/G.items.length*100}%"></div></div>`+vItem();
 }
@@ -886,7 +889,7 @@ const levelText=en=>['🔒 まだ','🌱 れんしゅう中','🌼 もうすこ�
 function vWords(){
  const all=WORDS.filter(w=>S.p.w[w.en]),filter=S.wordFilter||'all';
  const shown=all.filter(w=>filter==='all'||(filter==='known'?level(w.en)===3:level(w.en)<3));
- return `<h2>📚 ことばずかん</h2><div class="panel"><p>がくしゅうした ${all.length}こ　🌟 おぼえた ${all.filter(w=>level(w.en)===3).length}こ</p><div class="seg"><button data-a="wordFilter" data-v="all">すべて</button><button data-a="wordFilter" data-v="known">おぼえた</button><button data-a="wordFilter" data-v="practice">れんしゅう中</button></div><div class="word-grid">${shown.map(w=>`<button class="word-card" data-a="say" data-en="${esc(w.en)}"><span style="font-size:44px">${w.emoji}</span><b>${esc(w.en)}</b><small>${levelText(w.en)}${S.p.w[w.en].due<=today()?' ・おさらいしよう':''}</small><span>🔊 きく</span></button>`).join('')||'まだ ことばが ありません'}</div></div><button class="btn" data-a="books">📖 カテゴリべつに みる</button>`;
+ return `<h2>📚 ことばずかん</h2><div class="panel"><p>がくしゅうした ${all.length}こ　🌟 おぼえた ${all.filter(w=>level(w.en)===3).length}こ</p><div class="seg"><button data-a="wordFilter" data-v="all">すべて</button><button data-a="wordFilter" data-v="known">おぼえた</button><button data-a="wordFilter" data-v="practice">れんしゅう中</button></div><div class="word-grid">${shown.map(w=>`<button class="word-card" data-a="say" data-en="${esc(w.en)}"><span style="font-size:44px">${w.emoji}</span><b>${esc(w.en)}</b><small>${levelText(w.en)}${S.p.w[w.en].due<=today()?' ・おさらいしよう':''}</small>${simList(w.en).length?`<span class="simmini">💡 ${simList(w.en).map(x=>esc(x.en)).join('・')} と にている</span>`:''}<span>🔊 きく</span></button>`).join('')||'まだ ことばが ありません'}</div></div><button class="btn" data-a="books">📖 カテゴリべつに みる</button>`;
 }
 function vBooks(){
   return `<h2>📖 えいごずかん</h2><p class="note">すきな ことばを えらんで きいてみよう</p><div class="grid">${cats().map(c=>{
@@ -895,7 +898,7 @@ function vBooks(){
 }
 function vBook(){
   const c=S.cat,x=c.words[S.idx],en=x[0],last=S.idx===c.words.length-1;
-  return `<h2>${c.icon} ${c.name}</h2><div class="panel"><div class="cnt">${S.idx+1} / ${c.words.length}　${badge(en)}</div><div class="pic">${x[2]}</div><div class="word">${esc(cap(en))}</div>${S.jp?`<div class="jp">${x[1]}</div>`:''}
+  return `<h2>${c.icon} ${c.name}</h2><div class="panel"><div class="cnt">${S.idx+1} / ${c.words.length}　${badge(en)}</div><div class="pic">${x[2]}</div><div class="word">${esc(cap(en))}</div>${S.jp?`<div class="jp">${x[1]}</div>`:''}${simHint(en)}
   <div class="row2"><button class="pill pink" data-a="say" data-en="${esc(en)}">🔊 きく</button><button class="pill lilac" data-a="slow" data-en="${esc(en)}">🐢 ゆっくり</button></div><div class="note">きこえたら まねして いってみよう 🎤</div></div>
   <div class="row"><button style="background:#fff" data-a="zprev" ${S.idx?'':'disabled'}>◀ まえ</button><button class="purple" data-a="${last?'books':'znext'}">${last?'おしまい ✅':'つぎ ▶'}</button></div>`;
 }
@@ -1026,7 +1029,7 @@ const ACT={
   record:()=>go('record'),stickerEdit:()=>go('stickerEdit'),
   startLesson:()=>startLesson(),
   replay:()=>speak(S.cur.en),replaySlow:()=>speak(S.cur.en,true),
-  said:()=>next(),next:()=>next(),
+  said:()=>next(),next:()=>next(),did:()=>{if(!S.it.done)good()},
   pick:b=>pickA(b.dataset.en),bplay:b=>bPlay(+b.dataset.i),bsel:b=>bSel(+b.dataset.i),bush:b=>bush(b.dataset.en),
   cans:()=>{S.it.phase=1;render();speak(S.cur.en)},
   contStep:()=>buildStep(S.L.step+1),
@@ -1070,26 +1073,6 @@ document.addEventListener('change',e=>{
   if(t.id==='voice'){S.voiceURI=t.value;LS.set(SK.voice,S.voiceURI);render()}
   if(t.id==='jp'){S.jp=t.checked;LS.set(SK.jp,S.jp?'1':'0')}
 });
-/* ドラッグ（おうちに かえそう）：指で運ぶ／タップでも選べる */
-let drag=null;
-document.addEventListener('pointerdown',e=>{
-  const el=e.target.closest&&e.target.closest('[data-drag]');if(!el||!S.it||S.it.done||S.it.busy)return;
-  drag={el,en:el.dataset.drag,x:e.clientX,y:e.clientY,moved:false};
-  try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('dragging');
-});
-document.addEventListener('pointermove',e=>{
-  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(Math.abs(dx)+Math.abs(dy)>8)drag.moved=true;drag.el.style.transform=`translate(${dx}px,${dy}px) scale(1.15)`;
-});
-function endDrag(e,cancel){
-  if(!drag)return;const d=drag;drag=null;d.el.classList.remove('dragging');d.el.style.transform='';
-  if(cancel)return;
-  let hit=!d.moved;const h=$('house');
-  if(d.moved&&h){const r=h.getBoundingClientRect(),m=30;hit=e.clientX>=r.left-m&&e.clientX<=r.right+m&&e.clientY>=r.top-m&&e.clientY<=r.bottom+m}
-  if(hit)dropItem(d.en);
-}
-document.addEventListener('pointerup',e=>endDrag(e,false));
-document.addEventListener('pointercancel',e=>endDrag(e,true));
 
 if(typeof speechSynthesis!=='undefined'){const r=()=>{voices=speechSynthesis.getVoices();if(S.screen==='settings')render()};r();speechSynthesis.onvoiceschanged=r;setTimeout(r,600)}
 document.title=appName();
