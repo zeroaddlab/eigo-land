@@ -78,10 +78,6 @@ h3{color:#7e22ce;font-size:17px;margin:20px 0 6px}
 .brow{display:flex;gap:10px;background:rgba(255,255,255,.9);border-radius:20px;padding:8px;border:4px solid transparent}
 .bplay{flex:1;background:#ede9fe;color:#6d28d9;border-radius:16px;padding:14px;font-weight:900;font-size:19px;text-align:left}
 .bsel{background:#f472b6;color:#fff;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px}
-.shake{animation:shake .4s ease 2}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.bush{background:#dcfce7;border-radius:26px;padding:12px;border:4px solid transparent;font-size:70px;min-height:120px}
-.bush:disabled{opacity:1}
 .fbk .praise{font-size:24px;font-weight:900;color:#db2777}
 .pjp{font-size:17px;font-weight:700;margin:6px 0}
 .ans{font-size:18px;margin-top:8px}
@@ -154,9 +150,9 @@ select,input[type=text]{width:100%;padding:12px;border-radius:12px;border:1px so
 /* v2.10.4: 似ている単語のお知らせ */
 .simhint{margin:12px auto 0;background:#fffbeb;border:2px dashed #fbbf24;border-radius:16px;padding:10px 12px;font-size:14px;font-weight:700;line-height:1.6;color:#92400e;max-width:420px}
 .simhint b{color:#7e22ce}
+.word-card .simmini{font-size:11px;color:#b45309;font-weight:700}
 /* v2.11.0: やってみよう */
 .dohow{margin:12px auto 0;background:#ecfeff;border-radius:16px;padding:10px 12px;font-size:16px;font-weight:700;color:#0e7490;max-width:420px}
-.word-card .simmini{font-size:11px;color:#b45309;font-weight:700}
 </style>
 </head>
 <body>
@@ -165,7 +161,7 @@ select,input[type=text]{width:100%;padding:12px;border-radius:12px;border:1px so
 <script src="emoji-pack.js"></script>
 <script>
 "use strict";
-/* ===== えいごランド v2.11.0 =====
+/* ===== えいごランド v2.13.1 =====
    きょうのえいご（6ステップ）：①あたらしいことば（聞いてまねする）②きいてあそぼう（英語→絵）
    ③ミニゲーム ④おさらい（絵→英語音声・英語→絵）⑤いってみよう（絵→自分で言う）⑥ごほうび
    単語データは words.js（CATS / WORDS / STAGES / PRAISE / COMBO_PRAISE / ALL_KEYS / fileOf） */
@@ -176,7 +172,6 @@ const pad=n=>String(n).padStart(2,'0');
 const ymd=x=>`${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())}`;
 const today=()=>ymd(new Date());
 const addDays=(d,n)=>{const x=new Date(d+'T00:00:00');x.setDate(x.getDate()+n);return ymd(x)};
-const dayNo=()=>Math.round(new Date(today()+'T00:00:00').getTime()/864e5);
 const cap=s=>s.replace(/^./,c=>c.toUpperCase());
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const WMAP={};WORDS.forEach(w=>WMAP[w.en]=w);
@@ -329,7 +324,15 @@ function dueReview(exclude,max){
 }
 
 /* ---- きょうの予定（1日1セット） ---- */
+/* ステップの自動開放（v2.13.0）：開いているステップの単語をすべて紹介し終えたら、次のステップを自動で開く */
+function autoOpenStage(){
+  const max=Math.max(...STAGES.map(s=>s.n));let opened=false;
+  while(S.cfg.stage<max&&!enabledWords().some(w=>!S.p.w[w.en])){S.cfg.stage++;opened=true}
+  if(opened){S.cfg.newStage=true;saveCfg()}
+  return opened;
+}
 function planNew(){
+  autoOpenStage();
   const n=S.cfg.newCount||1,rest=enabledWords().filter(w=>!S.p.w[w.en]);
  const practicing=introPool().filter(e=>!S.p.w[e].known).length;if(practicing>=3){const last=Object.values(S.p.w).map(w=>w.intro).filter(Boolean).sort().pop();if(last&&addDays(last,3)>today())return[];}
   if(!rest.length)return[];
@@ -342,7 +345,7 @@ function ensureToday(){
   return t;
 }
 
-/* ---- 音声：Netlify上の音声 → なければ端末の読み上げ ---- */
+/* ---- 音声：公開先の音声ファイル → なければ端末の読み上げ ---- */
 let audio=null,objURL=null,token=0,voices=[],pend=null;const blobCache={};
 async function getShared(k){
   if(blobCache[k])return blobCache[k];
@@ -388,7 +391,6 @@ function speak(text,slow){
     }catch(e){tts()}})();
   });
 }
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---- 正解演出 ---- */
 let lastFx=-1;
@@ -409,6 +411,18 @@ function celebrate(big){
 }
 
 /* ---- きょうのえいご ---- */
+/* ---- おかわりの あたらしい ことば（v2.12.0）----
+   その日の新しい単語を全問1回目で正解し、ほかの練習中の単語が2語以下なら、おかわりで1語だけ追加紹介する（1日1回）。 */
+function bonusWord(){
+  const t=S.p.today;if(!t||!t.done)return null;
+  if(t.bonus)return S.p.w[t.bonus]?null:t.bonus; // 途中でやめた場合は同じ単語を続きで紹介
+  if(!t.words.length)return null;
+  if(!t.words.every(e=>{const s=S.p.w[e];return s&&s.wrong===0&&s.right>=1}))return null;
+  if(introPool().filter(e=>!S.p.w[e].known&&!t.words.includes(e)).length>2)return null;
+  autoOpenStage();const rest=enabledWords().filter(w=>!S.p.w[w.en]);if(!rest.length)return null;
+  const cat=(WMAP[t.words[0]]||{}).cat;
+  return (rest.find(w=>w.cat===cat)||rest[0]).en;
+}
 function startLesson(){
   stop();const t=ensureToday();
   const L={extra:t.done,noNew:false,words:[],review:[],step:0,i:0,queue:[],between:false,reward:false};
@@ -416,18 +430,19 @@ function startLesson(){
     const base=t.words.filter(e=>S.p.w[e]);
     const more=shuffle(introPool().filter(e=>!base.includes(e))).slice(0,Math.max(0,4-base.length));
     L.words=[...base,...more];L.review=dueReview(L.words,2);
+    const b=bonusWord();if(b){t.bonus=b;L.bonus=b;L.words=[b,...L.words.slice(0,3)]}
   }else if(t.words.length){L.words=t.words.slice();L.review=dueReview(L.words,3)}
   else{L.noNew=true;L.words=dueReview([],3);if(!L.words.length)L.words=shuffle(introPool()).slice(0,3)}
   if(!L.words.length){S.status='ことばが ありません。せっていで ステップを えらんでください。';go('home');return}
   t.started=true;saveQuiet();
   S.L=L;S.streak=0;S.screen='lesson';
-  buildStep(L.extra||L.noNew?Math.max(2,L.extra?2:t.step+1):t.step+1);
+  buildStep(L.bonus?1:L.extra||L.noNew?Math.max(2,L.extra?2:t.step+1):t.step+1);
 }
 /* うごきの ことばは「やってみよう」（体を動かす）で出題する（v2.11.0） */
 const isAction=en=>!!WMAP[en]&&typeof DO_HOW!=='undefined'&&!!DO_HOW[en];
 function makeQueue(n){
   const L=S.L,W=L.words,rec=L.extra||L.noNew;let q=[];
-  if(n===1)q=W.map(en=>({t:'intro',en}));
+  if(n===1)q=(L.bonus?[L.bonus]:W).map(en=>({t:'intro',en}));
   else if(n===2)q=shuffle(W).map(en=>({t:'A',en,opts:opts(en,Math.max(2,Math.min(3,W.length)),W),rec}));
   else if(n===3){q=shuffle(W).map(en=>({t:'A',en,opts:opts(en,2,introPool()),rec:true}))}
   else if(n===4)q=shuffle([...W.map(en=>({t:'B',en,opts:opts(en,2,W),rec:true})),...L.review.map(en=>({t:'A',en,opts:opts(en,optN(en),introPool()),rec:true}))]);
@@ -443,14 +458,14 @@ function buildStep(n){
 }
 function startItem(){
   const list=S.screen==='lesson'?S.L.queue:S.G.items,i=S.screen==='lesson'?S.L.i:S.G.i;
-  S.cur=list[i];S.it={phase:0,heard:[],done:null,miss:false,rev:null,busy:false,solved:false,shake:null,bsel:-1};
+  S.cur=list[i];S.it={phase:0,heard:[],done:null,miss:false,busy:false,bsel:-1};
   if(S.cur.t==='intro')introduce(S.cur.en);
   render();if(window.scrollTo)window.scrollTo(0,0);
   const it=S.it,c=S.cur;
   setTimeout(()=>{
     if(S.it!==it)return;
     if(c.t==='intro')speak(c.en).then(()=>setTimeout(()=>{if(S.it===it&&!it.phase){it.phase=1;render()}},500));
-    else if(['A','D','hide'].includes(c.t))speak(c.en);
+    else if(['A','D'].includes(c.t))speak(c.en);
   },350);
 }
 function next(){
@@ -495,12 +510,6 @@ function bSel(i){
   if(c.opts[i].en===c.en)return good();
   miss();it.done={ok:false};render();speak(c.en);
 }
-function bush(en){
-  const it=S.it,c=S.cur;if(it.done||it.busy)return;
-  if(en===c.en){it.rev=en;return good()}
-  miss();it.rev=en;it.busy=true;render();
-  speak(en).then(()=>setTimeout(()=>{if(S.it!==it)return;it.rev=null;it.busy=false;render();speak(c.en)},400));
-}
 
 /* ---- えいごゲーム（紹介済みの ことばだけで あそぶ） ---- */
 /* ゲームで使う ことば（やってみようは うごきの ことばだけ） */
@@ -536,7 +545,7 @@ function checkAward(){
   const n=allStickers().find(s=>!S.p.stickers.includes(s.id)&&s.ok(S.p));
   if(n){S.p.stickers.push(n.id);saveQuiet();S.award=n}
 }
-/* シール帳の編集：画像は IndexedDB、名前は localStorage（端末内のみ・Netlifyには送信しない） */
+/* シール帳の編集：画像は IndexedDB、名前は localStorage（端末内のみ・外部には送信しない） */
 let stDb=null;
 function stOpen(){return new Promise((ok,fail)=>{if(!window.indexedDB)return fail(Error('IndexedDB非対応'));const r=indexedDB.open('eigo-land-sticker-images',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('images'))r.result.createObjectStore('images')};r.onsuccess=()=>ok(r.result);r.onerror=()=>fail(r.error)})}
 function stOp(mode,fn){return new Promise((ok,fail)=>{const tx=stDb.transaction('images',mode),r=fn(tx.objectStore('images'));tx.oncomplete=()=>ok(r&&r.result);tx.onerror=()=>fail(tx.error)})}
@@ -547,7 +556,6 @@ S.stEmojis=load(EMOJI_KEY,{});
 S.stOrder=(()=>{try{return JSON.parse(lsRead(ORDER_KEY)||'{}')}catch{return {}}})();
 function sourceId(slot){return S.stOrder[slot]||slot}
 function displaySticker(x){const id=sourceId(x.id);return allStickers().find(s=>s.id===id)||x}
-function stLabel(x){const v=S.stNames[x.id];return (v&&typeof v==='object'?v.name:v)||x.name}
 function stPicture(x){return S.stImages[x.id]?`<img class="stimg" src="${S.stImages[x.id]}" alt="">`:(S.stEmojis[x.id]||x.icon)}
 async function stSave(id,file){
  if(!stDb)throw Error('保存先がありません');
@@ -612,7 +620,7 @@ async function resetStickerPage(){
 }
 
 /* シール帳バックアップ: images are PNG blobs in IndexedDB, other sticker settings in localStorage. */
-const APP_VERSION='2.11.0', ST_BACKUP_FORMAT='eigo-land-stickers', ST_BACKUP_SCHEMA=1;
+const APP_VERSION='2.13.1', ST_BACKUP_FORMAT='eigo-land-stickers', ST_BACKUP_SCHEMA=1;
 const ST_MAX_BACKUP=25*1024*1024,ST_MAX_IMAGE=2*1024*1024;
 function stBackupIds(){return new Set([...allStickers().map(s=>s.id),...Array.from({length:3000},(_,i)=>'day'+(i+1))])}
 function stReadBlob(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(blob)})}
@@ -639,30 +647,6 @@ function validateStickerBackup(x){
  const awards=[];for(const id of x.awards){if(typeof id!=='string'||!ids.has(id))throw Error('獲得情報が不正です');if(!awards.includes(id))awards.push(id)}
  return {images,emojis,order,awards};
 }
-async function importStickers(file){
- if(!file)return;
- try{
-  if(file.size>ST_MAX_BACKUP)throw Error('ファイルが25MBを超えています');
-  const data=validateStickerBackup(JSON.parse(await file.text()));
-  const count=Object.keys(data.images).length;
-  if(!confirm(`バックアップの内容：画像${count}枚、絵文字${Object.keys(data.emojis).length}件、獲得済み${data.awards.length}枚。\n現在のシール帳設定と獲得状況を上書きします。学習記録は変更しません。\n復元しますか？`))return;
-  if(!stDb)stDb=await stOpen();
-  // All image changes are one IndexedDB transaction. A failure aborts the image replacement.
-  await new Promise((resolve,reject)=>{
-   const tx=stDb.transaction('images','readwrite'),store=tx.objectStore('images');
-   // 一括削除（clear）は使わず、このアプリの画像キーを1件ずつ削除してから書き込む
-   const kr=store.getAllKeys();kr.onsuccess=()=>{for(const k of kr.result)store.delete(k);for(const [id,blob] of Object.entries(data.images))store.put(blob,id)};
-   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('画像の保存に失敗しました'));
-  });
-  LS.setStrict(EMOJI_KEY,JSON.stringify(data.emojis));LS.setStrict(ORDER_KEY,JSON.stringify(data.order));
-  const progress={...S.p,stickers:data.awards};LS.setStrict(KEY,JSON.stringify(progress));
-  S.p=progress;S.stEmojis=data.emojis;S.stOrder=data.order;
-  for(const url of Object.values(S.stImages))URL.revokeObjectURL(url);S.stImages={};
-  for(const [id,blob] of Object.entries(data.images))S.stImages[id]=URL.createObjectURL(blob);
-  S.award=null;S.status=`復元しました（画像${count}枚）。`;
- }catch(e){S.status='インポート失敗：'+e.message}render();
-}
-
 /* v2.9.0 まとめてバックアップ（シール帳＋学習進捗）。旧形式（シール帳のみ）も読み込み可。 */
 const FULL_BACKUP_FORMAT='eigo-land-backup';
 const isPlain=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
@@ -712,7 +696,8 @@ function validateProgress(p){
   const x=p.today;
   if(!isPlain(x)||!isDate(x.date)||!Array.isArray(x.words)||x.words.some(e=>!isWordKey(e))||!isInt(x.step,0,6)||
      typeof x.done!=='boolean'||typeof x.started!=='boolean'||!isInt(x.extra||0))throw Error('きょうの えいご の記録が不正です');
-  t={date:x.date,words:[...x.words],step:x.step,done:x.done,started:x.started,extra:x.extra||0};
+  if(x.bonus!==undefined&&x.bonus!==null&&!isWordKey(x.bonus))throw Error('きょうの えいご の記録が不正です');
+  t={date:x.date,words:[...x.words],step:x.step,done:x.done,started:x.started,extra:x.extra||0};if(x.bonus)t.bonus=x.bonus;
  }
  return {w,lessons:p.lessons,games:p.games,days:[...new Set(p.days)],stickers,quizTotal:p.quizTotal,quizCorrect:p.quizCorrect,today:t};
 }
@@ -795,7 +780,7 @@ function vHome(){
     <button class="pill pink wide" data-a="startLesson">${t.step>0?'▶ つづきから':'▶ あそびを はじめる'}</button>${starRow(t.step)}<div class="note">5ふんくらいで おわるよ</div></div>`;
   }else{
     card=`<div class="today done"><div class="ttl">🎉 きょうは クリア！</div><div class="temo">${ws.map(w=>w.emoji).join(' ')||'⭐'}</div>${starRow(6)}
-    <button class="pill purple wide" data-a="startLesson">▶ もういちど あそぶ</button><div class="note">${remaining?'あしたは あたらしい ことばが でるよ':'おさらいで あそぼう'}</div></div>`;
+    <button class="pill purple wide" data-a="startLesson">▶ もういちど あそぶ</button><div class="note">${bonusWord()?'🎁 あたらしい ことばも でるよ':remaining?'あしたは あたらしい ことばが でるよ':'おさらいで あそぼう'}</div></div>`;
   }
   return `<div class="panel hello"><span class="hop" style="font-size:44px">🐱</span><div class="greet">${call()}きょうも いっしょに あそぼう！</div>
   <div class="mini">🌱 ${nIntro(p)} ことば　⭐ ${nKnown(p)} おぼえた　🎀 ${p.stickers.length} シール</div></div>`
@@ -845,10 +830,6 @@ function vItem(){
     <div class="dohow">${esc(DO_HOW[c.en]||'まねして うごいてみよう')}</div>${it.done?'':simHint(w.en)}
     <div class="row2"><button class="pill purple" data-a="replay">🔊 もういちど</button><button class="pill lilac" data-a="replaySlow">🐢 ゆっくり</button></div></div>
     ${it.done?vFb():`<button class="pill pink wide" data-a="did">✅ できた！</button>`}`;
-  case'hide':
-    return `<div class="panel"><div class="q">🌳 どこに かくれてるかな？</div><button class="pill purple" data-a="replay">🔊 もういちど</button></div>
-    <div class="grid">${c.opts.map(o=>{const show=it.rev===o.en||(it.done&&o.en===c.en);
-      return `<button class="bush ${show?(o.en===c.en?'ok':'ng'):''}" data-a="bush" data-en="${esc(o.en)}" ${it.done?'disabled':''}><span class="${show?'spin':''}">${show?o.emoji:'🌳'}</span></button>`}).join('')}</div>${vFb()}`;
   }
   return '';
 }
@@ -918,10 +899,10 @@ function vStickers(){
 function vSettings(){
   const ev=enVoices(),v=pickVoice();
   return `<div class="box"><h2>⚙️ せってい v${APP_VERSION}</h2>
-  <div class="sub"><b class="sh">👧 なまえ</b><p class="note">「〇〇の えいごランド」「〇〇ちゃん、」と表示されます。この端末にだけ保存され、Netlifyには送信されません。</p>
+  <div class="sub"><b class="sh">👧 なまえ</b><p class="note">「〇〇の えいごランド」「〇〇ちゃん、」と表示されます。この端末にだけ保存され、外部には送信されません。</p>
   <input id="name" type="text" maxlength="8" placeholder="なまえ（8文字まで）" value="${esc(S.cfg.name)}">
   <div class="seg">${SUFFIXES.map(x=>`<button data-a="suffix" data-v="${x}" class="${S.cfg.suffix===x?'on':''}">${x||'なし'}</button>`).join('')}</div></div>
-  <div class="sub"><b class="sh">📚 がくしゅう</b><p class="note">ステップを開くと、その範囲の単語が「きょうの えいご」で少しずつ紹介されます。一度に全部は出題しません。</p>
+  <div class="sub"><b class="sh">📚 がくしゅう</b><p class="note">ステップを開くと、その範囲の単語が「きょうの えいご」で少しずつ紹介されます。一度に全部は出題しません。いまのステップの単語をすべて紹介し終えると、次のステップが自動で開きます。</p>
   ${STAGES.map(st=>{const n=WORDS.filter(w=>w.stage<=st.n).length;return `<button class="stage ${S.cfg.stage===st.n?'on':''}" data-a="stage" data-i="${st.n}"><b>${S.cfg.stage>=st.n?'🔓':'🔒'} ${st.name}（${n}語）</b><small>${st.desc}</small></button>`}).join('')}
   <p class="lab">1日に 紹介する あたらしい ことば</p><div class="seg">${[1,2,3].map(n=>`<button data-a="newCount" data-i="${n}" class="${(S.cfg.newCount||1)===n?'on':''}">${n}こ</button>`).join('')}</div>
   <button class="btn" data-a="record">📊 がくしゅうの きろく</button></div>
@@ -941,7 +922,7 @@ function vRecord(){
   const p=S.p,ws=enabledWords(),intro=ws.filter(w=>p.w[w.en]),known=intro.filter(w=>p.w[w.en].known);
   const weak=intro.filter(w=>p.w[w.en].wrong>0&&p.w[w.en].wrong>=p.w[w.en].right).sort((a,b)=>p.w[b.en].wrong-p.w[a.en].wrong).slice(0,5);
   const due=intro.filter(w=>p.w[w.en].due<=today()).length,rest=ws.filter(w=>!p.w[w.en]);
-  const rec=due?`おさらいが必要な ことばが ${due}こ あります（きょうの えいご・ゲームで自動的に出題）`:rest.length?`つぎは「${CATMAP[rest[0].cat].name}」の ことばを紹介します`:'このステップの ことばは すべて紹介済みです。ステップを開くと新しい ことばが増えます';
+  const rec=due?`おさらいが必要な ことばが ${due}こ あります（きょうの えいご・ゲームで自動的に出題）`:rest.length?`つぎは「${CATMAP[rest[0].cat].name}」の ことばを紹介します`:'すべての ことばを紹介済みです。これからは おさらいで定着させます';
   return `<h2>📊 がくしゅうの きろく</h2><div class="box" style="line-height:2">
   学習した日数：<b>${p.days.length}日</b><br>きょうの えいご 完了：<b>${p.lessons||0}回</b><br>
   紹介した ことば：<b>${intro.length} / ${ws.length}</b><br>⭐ おぼえた（目安）：<b>${known.length}</b><br>🌱 れんしゅうちゅう：<b>${intro.length-known.length}</b><br>
@@ -954,7 +935,7 @@ function vRecord(){
 function vStEdit(){
  const page=Math.max(0,S.editPage||0),max=Math.ceil(dailyCount()/30),special=S.editType==='special';
  const list=special?allStickers().filter(s=>!s.daily):allStickers().filter(s=>s.daily).slice(page*30,page*30+30);
- return `<h2>🖼️ シールちょうの編集</h2><p class="note">画像設定はこの端末にだけ保存します。Netlifyには送信しません。獲得済みのシールの位置は変わらず、表示する画像だけを入れ替えます。</p>
+ return `<h2>🖼️ シールちょうの編集</h2><p class="note">画像設定はこの端末にだけ保存します。外部には送信しません。獲得済みのシールの位置は変わらず、表示する画像だけを入れ替えます。</p>
  <div class="seg"><button class="${!special?'on':''}" data-a="editType" data-v="daily">📅 まいにち</button><button class="${special?'on':''}" data-a="editType" data-v="special">🏅 とくべつ</button></div>
  ${special?'':`<div class="row" style="margin-top:12px"><button class="lilac" data-a="editPrev" ${page===0?'disabled':''}>◀ まえ</button><span style="align-self:center;font-weight:700">${page+1} / ${max}</span><button class="purple" data-a="editNext" ${page>=max-1?'disabled':''}>つぎ ▶</button></div><p class="note">${page*30+1}～${page*30+30}回目を編集できます（先行準備分を含む）。</p>`}
  <div class="sub" style="margin-top:12px"><b>📷 このページに一括登録</b><p class="note">未設定の位置から順番に割り当てます。画像の並び順は登録後に変更できます。</p><label class="btn" style="cursor:pointer">複数画像を選択<input type="file" class="st-bulk" accept="image/*" multiple hidden></label></div>
@@ -1030,7 +1011,7 @@ const ACT={
   startLesson:()=>startLesson(),
   replay:()=>speak(S.cur.en),replaySlow:()=>speak(S.cur.en,true),
   said:()=>next(),next:()=>next(),did:()=>{if(!S.it.done)good()},
-  pick:b=>pickA(b.dataset.en),bplay:b=>bPlay(+b.dataset.i),bsel:b=>bSel(+b.dataset.i),bush:b=>bush(b.dataset.en),
+  pick:b=>pickA(b.dataset.en),bplay:b=>bPlay(+b.dataset.i),bsel:b=>bSel(+b.dataset.i),
   cans:()=>{S.it.phase=1;render();speak(S.cur.en)},
   contStep:()=>buildStep(S.L.step+1),
   game:b=>startGame(b.dataset.g),
